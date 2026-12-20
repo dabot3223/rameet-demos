@@ -21,9 +21,9 @@ type Status = "all" | "active" | "due" | "expired";
 
 function statusOf(m: Member) {
   const d = daysLeft(m.expires);
-  if (d < 0) return { key: "expired" as const, label: `Expired ${-d}d ago`, cls: "bg-rose-500/15 text-rose-300" };
-  if (d <= 7) return { key: "due" as const, label: d === 0 ? "Due today" : `Due in ${d}d`, cls: "bg-amber-500/15 text-amber-300" };
-  return { key: "active" as const, label: `${d} days left`, cls: "bg-emerald-500/15 text-emerald-300" };
+  if (d < 0) return { key: "expired" as const, label: `Expired ${-d}d ago`, cls: "text-[#f08b6e]" };
+  if (d <= 7) return { key: "due" as const, label: d === 0 ? "Due today" : `Due in ${d}d`, cls: "text-[#e8c547]" };
+  return { key: "active" as const, label: `${d} days left`, cls: "text-[#ecebe4]/60" };
 }
 
 export function GymDashboard() {
@@ -105,16 +105,16 @@ export function GymDashboard() {
     <div className="max-w-6xl mx-auto px-4 py-6">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-2xl font-semibold">
-            <span className="text-orange-400">Pulse</span>Gym Admin
+          <h1 className="font-display text-2xl font-semibold">
+            PulseGym <span className="text-[#ecebe4]/45 font-normal">Admin</span>
           </h1>
           <p className="text-sm text-zinc-500">
             {new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}
           </p>
         </div>
         <div className="flex gap-2">
-          <button onClick={() => { setShowAdd(true); setTab("members"); }} className="px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-400 text-zinc-950 font-semibold text-sm">
-            + Add member
+          <button onClick={() => { setShowAdd(true); setTab("members"); }} className="px-4 py-2 rounded-lg bg-[#e8c547] hover:bg-[#f0d36a] text-[#151412] font-semibold text-sm">
+            Add member
           </button>
           <button onClick={reset} className="px-3 py-2 rounded-lg border border-zinc-700 hover:border-zinc-500 text-sm text-zinc-300">
             Reset demo
@@ -130,7 +130,7 @@ export function GymDashboard() {
             aria-selected={tab === t}
             onClick={() => setTab(t)}
             className={`px-4 py-2 text-sm capitalize border-b-2 -mb-px ${
-              tab === t ? "border-orange-400 text-white" : "border-transparent text-zinc-400 hover:text-zinc-200"
+              tab === t ? "border-[#e8c547] text-white" : "border-transparent text-zinc-400 hover:text-zinc-200"
             }`}
           >
             {t}
@@ -139,60 +139,56 @@ export function GymDashboard() {
       </nav>
 
       {tab === "overview" && (
-        <div className="space-y-6">
-          <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
-            <Kpi label="Active members" value={String(stats.active.length)} hint={`${members.length} total`} />
-            <Kpi label="Renewals due (7 days)" value={String(stats.due.length)} hint="Send reminders below" accent="text-amber-300" />
-            <Kpi label="Expired" value={String(stats.expired.length)} hint="Win them back" accent="text-rose-300" />
-            <Kpi label="Earnings this month" value={rupees(stats.thisMonth)} hint="Month so far, incl. renewals" accent="text-emerald-300" />
-          </div>
+        <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr]">
+          <section aria-labelledby="today">
+            <h2 id="today" className="font-display text-3xl sm:text-4xl font-semibold leading-tight max-w-xl">
+              {stats.due.length + stats.expired.length === 0
+                ? "Nobody needs a reminder today."
+                : `${stats.due.length} renewal${stats.due.length === 1 ? "" : "s"} due this week, ${stats.expired.length} expired.`}
+            </h2>
+            <p className="mt-3 text-[#ecebe4]/60">
+              {stats.active.length} of {members.length} members active · send a reminder, then mark them renewed.
+            </p>
+            {stats.due.length + stats.expired.length > 0 && (
+              <ul className="mt-8 border-t border-[#ecebe4]/12">
+                {[...stats.due, ...stats.expired]
+                  .sort((a, b) => daysLeft(a.expires) - daysLeft(b.expires))
+                  .map((m) => {
+                    const s = statusOf(m);
+                    return (
+                      <li key={m.id} className="grid grid-cols-[1fr_auto] sm:grid-cols-[1.4fr_1fr_1fr_auto] items-center gap-x-4 gap-y-1 py-3.5 border-b border-[#ecebe4]/12">
+                        <p className="font-medium truncate">{m.name}</p>
+                        <p className={`text-sm order-3 sm:order-none ${s.key === "expired" ? "text-[#f08b6e]" : "text-[#e8c547]"}`}>{s.label}</p>
+                        <p className="hidden sm:block text-sm text-[#ecebe4]/55 tnum">{m.plan} · {rupees(PLAN_PRICE[m.plan])}</p>
+                        <button onClick={() => setRemind(m)} className="row-span-2 sm:row-span-1 text-sm px-3 py-1.5 rounded-md border border-[#ecebe4]/25 hover:border-[#e8c547] hover:text-[#e8c547]">
+                          Remind
+                        </button>
+                      </li>
+                    );
+                  })}
+              </ul>
+            )}
+          </section>
 
-          <div className="grid gap-6 lg:grid-cols-5">
-            <section className="lg:col-span-3 rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
-              <h2 className="font-semibold mb-4">Monthly earnings</h2>
-              <div className="flex items-end gap-3 h-48" aria-label="Earnings bar chart">
-                {stats.earnings.map((e, i) => (
-                  <div key={e.label} className="flex-1 flex flex-col items-center gap-2 h-full justify-end">
-                    <span className="text-[11px] text-zinc-400">{(e.amount / 1000).toFixed(1)}k</span>
-                    <div className="flex-1 w-full flex items-end">
-                      <div
-                        className={`w-full rounded-t-md ${i === stats.earnings.length - 1 ? "bg-orange-400" : "bg-zinc-700"}`}
-                        style={{ height: `${Math.max(4, (e.amount / max) * 100)}%` }}
-                        title={rupees(e.amount)}
-                      />
+          <section aria-labelledby="earn" className="lg:border-l lg:border-[#ecebe4]/12 lg:pl-10">
+            <h2 id="earn" className="text-sm text-[#ecebe4]/60">Collected in {stats.earnings[stats.earnings.length - 1].label}</h2>
+            <p className="font-display text-5xl font-semibold mt-1 tnum">{rupees(stats.thisMonth)}</p>
+            <p className="text-sm text-[#ecebe4]/50 mt-1">Month so far, including renewals</p>
+            <div className="mt-8 space-y-2.5" aria-label="Earnings over the last six months">
+              {stats.earnings.map((e, i) => {
+                const last = i === stats.earnings.length - 1;
+                return (
+                  <div key={e.label} className="grid grid-cols-[2.5rem_1fr_3.5rem] items-center gap-3 text-sm">
+                    <span className="text-[#ecebe4]/55">{e.label}</span>
+                    <div className="h-2.5 rounded-sm bg-[#ecebe4]/8">
+                      <div className={`h-full rounded-sm ${last ? "bg-[#e8c547]" : "bg-[#ecebe4]/35"}`} style={{ width: `${Math.max(3, (e.amount / max) * 100)}%` }} title={rupees(e.amount)} />
                     </div>
-                    <span className="text-xs text-zinc-500">{e.label}</span>
+                    <span className="text-right tnum font-mono text-xs text-[#ecebe4]/70">{(e.amount / 1000).toFixed(1)}k</span>
                   </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="lg:col-span-2 rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
-              <h2 className="font-semibold mb-4">Renewals due</h2>
-              {stats.due.length === 0 && stats.expired.length === 0 ? (
-                <p className="text-sm text-zinc-500">Nobody is due this week. 🎉</p>
-              ) : (
-                <ul className="space-y-2 max-h-56 overflow-y-auto pr-1">
-                  {[...stats.due, ...stats.expired]
-                    .sort((a, b) => daysLeft(a.expires) - daysLeft(b.expires))
-                    .map((m) => {
-                      const s = statusOf(m);
-                      return (
-                        <li key={m.id} className="flex items-center justify-between gap-2 text-sm">
-                          <div className="min-w-0">
-                            <p className="truncate">{m.name}</p>
-                            <span className={`text-[11px] px-1.5 py-0.5 rounded ${s.cls}`}>{s.label}</span>
-                          </div>
-                          <button onClick={() => setRemind(m)} className="shrink-0 text-xs px-2.5 py-1 rounded-md bg-emerald-600/20 text-emerald-300 hover:bg-emerald-600/30">
-                            Remind
-                          </button>
-                        </li>
-                      );
-                    })}
-                </ul>
-              )}
-            </section>
-          </div>
+                );
+              })}
+            </div>
+          </section>
         </div>
       )}
 
@@ -212,24 +208,24 @@ export function GymDashboard() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by name…"
-              className="flex-1 min-w-48 rounded-lg bg-zinc-900 border border-zinc-800 px-3 py-2 text-sm focus:outline-none focus:border-orange-400"
+              className="flex-1 min-w-48 rounded-lg bg-[#1c1b18] border border-zinc-800 px-3 py-2 text-sm focus:outline-none focus:border-[#e8c547]"
             />
-            <select value={planFilter} onChange={(e) => setPlanFilter(e.target.value as "all" | Plan)} className="rounded-lg bg-zinc-900 border border-zinc-800 px-3 py-2 text-sm">
+            <select value={planFilter} onChange={(e) => setPlanFilter(e.target.value as "all" | Plan)} className="rounded-lg bg-[#1c1b18] border border-zinc-800 px-3 py-2 text-sm">
               <option value="all">All plans</option>
               <option>Monthly</option>
               <option>Quarterly</option>
               <option>Yearly</option>
             </select>
-            <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as Status)} className="rounded-lg bg-zinc-900 border border-zinc-800 px-3 py-2 text-sm">
+            <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as Status)} className="rounded-lg bg-[#1c1b18] border border-zinc-800 px-3 py-2 text-sm">
               <option value="all">All statuses</option>
               <option value="active">Active</option>
               <option value="due">Due in 7 days</option>
               <option value="expired">Expired</option>
             </select>
           </div>
-          <div className="rounded-xl border border-zinc-800 overflow-x-auto">
+          <div className="rounded-lg border border-zinc-800 overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-zinc-900 text-zinc-400 text-left">
+              <thead className="bg-[#1c1b18] text-zinc-400 text-left">
                 <tr>
                   <th className="px-4 py-3 font-medium">Member</th>
                   <th className="px-4 py-3 font-medium">Plan</th>
@@ -242,7 +238,7 @@ export function GymDashboard() {
                 {filtered.map((m) => {
                   const s = statusOf(m);
                   return (
-                    <tr key={m.id} className="border-t border-zinc-800/70 hover:bg-zinc-900/60">
+                    <tr key={m.id} className="border-t border-zinc-800/70 hover:bg-[#1c1b18]/60">
                       <td className="px-4 py-3">
                         <p>{m.name}</p>
                         <p className="text-xs text-zinc-500">{m.phone}</p>
@@ -253,11 +249,11 @@ export function GymDashboard() {
                       </td>
                       <td className="px-4 py-3 hidden sm:table-cell">{m.trainer}</td>
                       <td className="px-4 py-3">
-                        <span className={`text-xs px-2 py-0.5 rounded ${s.cls}`}>{s.label}</span>
+                        <span className={`text-sm ${s.cls}`}>{s.label}</span>
                       </td>
                       <td className="px-4 py-3 text-right whitespace-nowrap">
-                        <button onClick={() => setRemind(m)} className="text-xs text-emerald-300 hover:underline mr-3">Remind</button>
-                        <button onClick={() => remove(m.id)} className="text-xs text-zinc-500 hover:text-rose-300">Remove</button>
+                        <button onClick={() => setRemind(m)} className="text-sm text-[#e8c547] hover:underline underline-offset-4 mr-4">Remind</button>
+                        <button onClick={() => remove(m.id)} className="text-sm text-[#ecebe4]/45 hover:text-[#f08b6e]">Remove</button>
                       </td>
                     </tr>
                   );
@@ -277,8 +273,8 @@ export function GymDashboard() {
       {tab === "trainers" && (
         <div className="grid gap-4 sm:grid-cols-3">
           {trainerCounts.map((t) => (
-            <div key={t.name} className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-rose-500 flex items-center justify-center font-bold text-zinc-950 mb-3">
+            <div key={t.name} className="rounded-lg border border-zinc-800 bg-[#1c1b18] p-5">
+              <div className="w-11 h-11 rounded-md border border-[#ecebe4]/25 flex items-center justify-center font-display font-semibold mb-4">
                 {t.name[0]}
               </div>
               <h3 className="font-semibold">{t.name}</h3>
@@ -292,12 +288,12 @@ export function GymDashboard() {
 
       {remind && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4" onClick={() => setRemind(null)}>
-          <div className="w-full max-w-md rounded-2xl bg-zinc-900 border border-zinc-700 p-6" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+          <div className="w-full max-w-md rounded-lg bg-[#1c1b18] border border-zinc-700 p-6" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
             <h3 className="font-semibold mb-1">WhatsApp reminder</h3>
             <p className="text-xs text-zinc-500 mb-4">
               In the real app this is sent automatically through the WhatsApp Business API.
             </p>
-            <div className="rounded-xl bg-[#0b3d2e] text-emerald-50 p-4 text-sm leading-relaxed mb-5">
+            <div className="rounded-lg bg-[#0b3d2e] text-emerald-50 p-4 text-sm leading-relaxed mb-5">
               Hi {remind.name.split(" ")[0]} 👋 your PulseGym <strong>{remind.plan}</strong> plan{" "}
               {daysLeft(remind.expires) < 0 ? "has expired" : `ends on ${new Date(remind.expires + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" })}`}
               . Renew for {rupees(PLAN_PRICE[remind.plan])} at the front desk or reply RENEW. See you at the gym! 💪
@@ -311,16 +307,6 @@ export function GymDashboard() {
           </div>
         </div>
       )}
-    </div>
-  );
-}
-
-function Kpi({ label, value, hint, accent = "text-white" }: { label: string; value: string; hint: string; accent?: string }) {
-  return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
-      <p className="text-xs text-zinc-400 mb-1">{label}</p>
-      <p className={`text-2xl font-semibold ${accent}`}>{value}</p>
-      <p className="text-[11px] text-zinc-500 mt-1">{hint}</p>
     </div>
   );
 }
@@ -348,9 +334,9 @@ function AddMember({ onAdd, onCancel }: { onAdd: (m: Member) => void; onCancel: 
     });
   }
 
-  const field = "rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 text-sm w-full focus:outline-none focus:border-orange-400";
+  const field = "rounded-lg bg-[#151412] border border-zinc-800 px-3 py-2 text-sm w-full focus:outline-none focus:border-[#e8c547]";
   return (
-    <form onSubmit={submit} className="rounded-xl border border-orange-400/40 bg-zinc-900 p-4 grid gap-3 sm:grid-cols-5 items-end" noValidate>
+    <form onSubmit={submit} className="rounded-lg border border-[#e8c547]/40 bg-[#1c1b18] p-4 grid gap-3 sm:grid-cols-5 items-end" noValidate>
       <label className="text-xs text-zinc-400 sm:col-span-2">Name<input className={field} value={name} onChange={(e) => { setName(e.target.value); setError(""); }} /></label>
       <label className="text-xs text-zinc-400">Phone<input className={field} value={phone} onChange={(e) => { setPhone(e.target.value); setError(""); }} placeholder="98XXXXXXXX" /></label>
       <label className="text-xs text-zinc-400">Plan
@@ -366,7 +352,7 @@ function AddMember({ onAdd, onCancel }: { onAdd: (m: Member) => void; onCancel: 
       {error && <p className="sm:col-span-5 text-sm text-rose-300" role="alert">{error}</p>}
       <div className="sm:col-span-5 flex justify-end gap-2">
         <button type="button" onClick={onCancel} className="px-4 py-2 rounded-lg text-sm text-zinc-300 hover:bg-zinc-800">Cancel</button>
-        <button type="submit" className="px-4 py-2 rounded-lg text-sm bg-orange-500 hover:bg-orange-400 text-zinc-950 font-semibold">Add member</button>
+        <button type="submit" className="px-4 py-2 rounded-lg text-sm bg-[#e8c547] hover:bg-[#f0d36a] text-[#151412] font-semibold">Add member</button>
       </div>
     </form>
   );

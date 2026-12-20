@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function GymDemo() {
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
+    <div className="min-h-screen bg-[#151412] text-[#ecebe4]">
       <DemoBanner dark />
       <GymDashboard />
     </div>

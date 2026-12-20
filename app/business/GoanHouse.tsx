@@ -18,7 +18,7 @@ export function GoanHouse({ className = "" }: { className?: string }) {
   );
 
   return (
-    <svg viewBox="0 0 600 500" className={className} role="img" aria-label="Illustration of a Goan house with a red tiled roof, green shutters and a coconut palm">
+    <svg viewBox="0 0 660 500" className={className} role="img" aria-label="Illustration of a Goan house with a red tiled roof, green shutters and a coconut palm">
       <circle cx="470" cy="70" r="38" fill="#e9c46a" opacity="0.55" />
 
       {/* roof */}
@@ -73,8 +73,8 @@ export function GoanHouse({ className = "" }: { className?: string }) {
       ))}
 
       {/* ground */}
-      <rect x="0" y="448" width="600" height="52" fill="#d9ccb1" />
-      <rect x="0" y="448" width="600" height="4" fill="#c7b796" />
+      <rect x="0" y="448" width="660" height="52" fill="#d9ccb1" />
+      <rect x="0" y="448" width="660" height="4" fill="#c7b796" />
     </svg>
   );
 }
