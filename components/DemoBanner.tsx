@@ -4,7 +4,7 @@ export function DemoBanner({ dark = false }: { dark?: boolean }) {
   return (
     <div
       className={`w-full text-xs ${
-        dark ? "bg-black text-white/80 border-b border-white/10" : "bg-slate-900 text-white/85"
+        dark ? "bg-black text-white/80 border-b border-white/10" : "bg-[#1d1b18] text-white/85"
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
