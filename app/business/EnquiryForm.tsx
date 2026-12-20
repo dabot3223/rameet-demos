@@ -35,39 +35,39 @@ export function EnquiryForm({ rooms }: { rooms: string[] }) {
 
   if (sent) {
     return (
-      <div className="rounded-2xl bg-white text-stone-800 p-6">
-        <h3 className="font-semibold text-lg mb-2">Message ready ✓</h3>
-        <p className="text-sm text-stone-500 mb-4">
+      <div className="rounded-lg bg-[#f4eee3] text-[#2a2118] p-6 sm:p-8">
+        <h3 className="font-semibold text-lg mb-2">Your message is ready</h3>
+        <p className="text-sm text-[#2a2118]/60 mb-4">
           On a real site this opens WhatsApp with the owner&apos;s number and this text filled in:
         </p>
-        <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-sm mb-4">{sent}</div>
-        <button onClick={() => setSent(null)} className="text-sm text-emerald-800 underline">
+        <div className="rounded-xl bg-white border border-[#2a2118]/15 p-4 text-sm mb-4">{sent}</div>
+        <button onClick={() => setSent(null)} className="text-sm text-[#9c3d24] underline underline-offset-4">
           Edit enquiry
         </button>
       </div>
     );
   }
 
-  const input = "w-full rounded-lg border border-stone-300 px-3 py-2 text-stone-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600";
+  const input = "w-full rounded-md border border-[#2a2118]/25 px-3 py-2 text-stone-800 bg-white focus:outline-none focus:ring-2 focus:ring-[#9c3d24]";
 
   return (
-    <form onSubmit={submit} className="rounded-2xl bg-white text-stone-800 p-6 space-y-4" noValidate>
-      <label className="block text-sm">
+    <form onSubmit={submit} className="rounded-lg bg-[#f4eee3] text-[#2a2118] p-6 sm:p-8 space-y-5" noValidate>
+      <label className="block text-sm font-medium space-y-1.5">
         Your name
         <input className={input} value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="e.g. Priya" />
       </label>
       <div className="grid grid-cols-2 gap-3">
-        <label className="block text-sm">
+        <label className="block text-sm font-medium space-y-1.5">
           Check-in
           <input type="date" min={today} className={input} value={form.checkIn} onChange={(e) => update("checkIn", e.target.value)} />
         </label>
-        <label className="block text-sm">
+        <label className="block text-sm font-medium space-y-1.5">
           Check-out
           <input type="date" min={form.checkIn || today} className={input} value={form.checkOut} onChange={(e) => update("checkOut", e.target.value)} />
         </label>
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <label className="block text-sm">
+        <label className="block text-sm font-medium space-y-1.5">
           Guests
           <select className={input} value={form.guests} onChange={(e) => update("guests", e.target.value)}>
             {["1", "2", "3", "4", "5"].map((g) => (
@@ -75,7 +75,7 @@ export function EnquiryForm({ rooms }: { rooms: string[] }) {
             ))}
           </select>
         </label>
-        <label className="block text-sm">
+        <label className="block text-sm font-medium space-y-1.5">
           Room
           <select className={input} value={form.room} onChange={(e) => update("room", e.target.value)}>
             {rooms.map((r) => (
@@ -84,9 +84,9 @@ export function EnquiryForm({ rooms }: { rooms: string[] }) {
           </select>
         </label>
       </div>
-      {nights > 0 && <p className="text-sm text-stone-500">{nights} night{nights > 1 ? "s" : ""}</p>}
-      {error && <p className="text-sm text-rose-600" role="alert">{error}</p>}
-      <button type="submit" className="w-full py-3 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold">
+      {nights > 0 && <p className="text-sm text-[#2a2118]/60">{nights} night{nights > 1 ? "s" : ""}</p>}
+      {error && <p className="text-sm text-[#9c3d24]" role="alert">{error}</p>}
+      <button type="submit" className="w-full py-3 rounded-md bg-[#1f3a2c] hover:bg-[#16291f] text-white font-medium">
         Send enquiry
       </button>
     </form>

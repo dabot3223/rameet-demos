@@ -1,150 +1,177 @@
 import type { Metadata } from "next";
 import { DemoBanner } from "@/components/DemoBanner";
 import { EnquiryForm } from "./EnquiryForm";
+import { GoanHouse } from "./GoanHouse";
 
 export const metadata: Metadata = {
   title: "Coconut Lane Stays — business website demo",
   description:
-    "Demo business website: a small homestay in South Goa with rooms, gallery, reviews and an enquiry form. Built with Next.js and Tailwind CSS.",
+    "Demo business website: a small homestay in South Goa with rooms, house details, reviews and an enquiry form. Built with Next.js and Tailwind CSS.",
 };
 
 const ROOMS = [
-  { name: "Garden Room", price: 2400, guests: 2, perks: ["Queen bed", "Garden view", "Breakfast"], tone: "from-emerald-200 to-lime-100" },
-  { name: "Balcony Suite", price: 3600, guests: 3, perks: ["King bed", "Private balcony", "Breakfast"], tone: "from-amber-200 to-orange-100" },
-  { name: "Family Cottage", price: 5200, guests: 5, perks: ["2 bedrooms", "Kitchenette", "Breakfast"], tone: "from-sky-200 to-cyan-100" },
+  {
+    name: "Garden Room",
+    price: 2400,
+    guests: 2,
+    text: "Ground floor, opening onto the mango garden. Queen bed, ceiling fan and a cool laterite floor.",
+    perks: "Queen bed · Garden view · Breakfast",
+  },
+  {
+    name: "Balcony Suite",
+    price: 3600,
+    guests: 3,
+    text: "Upstairs under the old roof beams, with a private balcony that catches the evening breeze.",
+    perks: "King bed · Private balcony · Breakfast",
+  },
+  {
+    name: "Family Cottage",
+    price: 5200,
+    guests: 5,
+    text: "A separate cottage behind the house with two bedrooms and a small kitchen. Pets welcome.",
+    perks: "2 bedrooms · Kitchenette · Breakfast",
+  },
 ];
 
-const PERKS = [
-  ["🏖️", "8 min to the beach", "Walk or cycle to a quiet beach."],
-  ["🍳", "Home-cooked breakfast", "Goan poi, fruit and filter coffee."],
-  ["🛵", "Scooter rental", "Arranged at the gate, no agents."],
-  ["📶", "Fast Wi-Fi", "Good enough for video calls."],
+const HOUSE = [
+  ["Breakfast", "Goan poi, eggs the way you like them, cut fruit and filter coffee on the balcão."],
+  ["The beach", "Eight minutes on foot down a lane of coconut palms to a quiet stretch of sand."],
+  ["Getting around", "We arrange scooters and taxis at the gate, at local rates, with no agents."],
+  ["Working", "Wi-Fi that handles video calls, and a desk in every room."],
 ];
-
-const REVIEWS = [
-  ["Sample review", "Quiet, clean and the breakfast was the best part of our trip.", 5],
-  ["Sample review", "Easy to find, kind hosts, and a short walk to the beach.", 5],
-  ["Sample review", "The balcony suite at sunset is worth it.", 4],
-] as const;
 
 export default function BusinessDemo() {
   return (
-    <div className="min-h-screen bg-[#fbf8f2] text-stone-800">
+    <div className="min-h-screen bg-[#f4eee3] text-[#2a2118]">
       <DemoBanner />
 
-      <header className="sticky top-0 z-20 bg-[#fbf8f2]/90 backdrop-blur border-b border-stone-200">
-        <div className="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between">
-          <a href="#top" className="font-semibold text-lg tracking-tight">
-            🌴 Coconut Lane <span className="text-emerald-700">Stays</span>
+      <header className="sticky top-0 z-20 bg-[#f4eee3]/95 backdrop-blur border-b border-[#2a2118]/10">
+        <div className="max-w-6xl mx-auto px-5 py-3.5 flex items-center justify-between gap-4">
+          <a href="#top" className="font-display text-xl font-semibold">
+            Coconut Lane
           </a>
-          <nav className="hidden sm:flex gap-6 text-sm">
-            <a href="#rooms" className="hover:text-emerald-700">Rooms</a>
-            <a href="#why" className="hover:text-emerald-700">Why us</a>
-            <a href="#reviews" className="hover:text-emerald-700">Reviews</a>
-            <a href="#enquire" className="hover:text-emerald-700">Contact</a>
+          <nav className="hidden sm:flex gap-7 text-[15px]">
+            <a href="#rooms" className="hover:text-[#9c3d24]">Rooms</a>
+            <a href="#house" className="hover:text-[#9c3d24]">The house</a>
+            <a href="#reviews" className="hover:text-[#9c3d24]">Guests</a>
+            <a href="#enquire" className="hover:text-[#9c3d24]">Contact</a>
           </nav>
-          <a href="#enquire" className="text-sm px-4 py-2 rounded-full bg-emerald-700 text-white hover:bg-emerald-800">
+          <a href="#enquire" className="text-[15px] px-4 py-2 rounded-md bg-[#9c3d24] text-white hover:bg-[#82311c]">
             Check dates
           </a>
         </div>
       </header>
 
-      <section id="top" className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-800 via-teal-700 to-amber-500" />
-        <div className="absolute -right-20 -bottom-24 w-96 h-96 rounded-full bg-amber-300/30 blur-3xl" />
-        <div className="relative max-w-6xl mx-auto px-5 py-20 sm:py-28 text-white">
-          <p className="uppercase tracking-[0.3em] text-xs text-white/80 mb-4">South Goa · Homestay</p>
-          <h1 className="text-4xl sm:text-6xl font-semibold leading-tight max-w-2xl">
+      <section id="top" className="max-w-6xl mx-auto px-5 pt-14 pb-10 sm:pt-20 grid gap-10 md:grid-cols-[1.05fr_1fr] items-end">
+        <div className="rise">
+          <h1 className="font-display text-[2.6rem] leading-[1.02] sm:text-[4.4rem] font-semibold">
             Slow mornings, eight minutes from the sea.
           </h1>
-          <p className="mt-5 text-lg text-white/85 max-w-xl">
-            Three rooms in a restored Goan house with a mango garden, home-cooked breakfast and hosts
-            who know the quiet beaches.
+          <p className="mt-6 text-lg leading-relaxed text-[#2a2118]/75 max-w-md">
+            Three rooms in a restored Goan house in South Goa, with a mango garden and breakfast on the
+            balcão.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#rooms" className="px-6 py-3 rounded-full bg-white text-emerald-900 font-semibold hover:bg-amber-50">
-              See rooms
+          <div className="mt-8 flex flex-wrap items-center gap-5">
+            <a href="#enquire" className="px-6 py-3 rounded-md bg-[#9c3d24] text-white font-medium hover:bg-[#82311c]">
+              Check your dates
             </a>
-            <a href="#enquire" className="px-6 py-3 rounded-full border border-white/60 hover:bg-white/10">
-              Send an enquiry
+            <a href="#rooms" className="font-medium underline underline-offset-4 decoration-[#9c3d24]/40 hover:decoration-[#9c3d24]">
+              See the rooms
             </a>
-          </div>
-          <div className="mt-10 flex gap-8 text-sm text-white/85">
-            <span><strong className="text-white text-xl block">3</strong>rooms</span>
-            <span><strong className="text-white text-xl block">4.8★</strong>sample rating</span>
-            <span><strong className="text-white text-xl block">8 min</strong>to the beach</span>
           </div>
         </div>
+        <GoanHouse className="rise-late w-full max-w-[560px] justify-self-end" />
       </section>
 
-      <section id="rooms" className="max-w-6xl mx-auto px-5 py-16">
-        <h2 className="text-3xl font-semibold mb-2">Rooms</h2>
-        <p className="text-stone-600 mb-8">Prices per night, breakfast included.</p>
-        <div className="grid gap-6 md:grid-cols-3">
+      <section id="rooms" className="max-w-6xl mx-auto px-5 py-16 sm:py-24">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-10">
+          <h2 className="font-display text-4xl sm:text-5xl font-semibold">Rooms</h2>
+          <p className="text-[#2a2118]/65">Prices per night, breakfast included.</p>
+        </div>
+        <ul className="border-t border-[#2a2118]/15">
           {ROOMS.map((r) => (
-            <article key={r.name} className="rounded-2xl bg-white border border-stone-200 overflow-hidden shadow-sm">
-              <div className={`h-40 bg-gradient-to-br ${r.tone} flex items-center justify-center text-5xl`}>🛏️</div>
-              <div className="p-5">
-                <div className="flex items-baseline justify-between mb-2">
-                  <h3 className="font-semibold text-lg">{r.name}</h3>
-                  <span className="text-emerald-800 font-semibold">₹{r.price.toLocaleString("en-IN")}</span>
-                </div>
-                <p className="text-sm text-stone-500 mb-3">Up to {r.guests} guests</p>
-                <ul className="flex flex-wrap gap-2">
-                  {r.perks.map((p) => (
-                    <li key={p} className="text-xs px-2.5 py-1 rounded-full bg-stone-100">{p}</li>
-                  ))}
-                </ul>
+            <li key={r.name} className="grid gap-4 py-8 border-b border-[#2a2118]/15 md:grid-cols-[1fr_1.4fr_auto] md:items-center">
+              <h3 className="font-display text-2xl sm:text-3xl font-semibold">{r.name}</h3>
+              <div>
+                <p className="leading-relaxed text-[#2a2118]/80">{r.text}</p>
+                <p className="mt-2 text-sm text-[#2a2118]/55">
+                  Up to {r.guests} guests · {r.perks}
+                </p>
               </div>
-            </article>
+              <div className="flex items-center gap-5 md:justify-end">
+                <p className="tnum text-right">
+                  <span className="font-display text-2xl font-semibold">₹{r.price.toLocaleString("en-IN")}</span>
+                  <span className="block text-sm text-[#2a2118]/55">per night</span>
+                </p>
+                <a href="#enquire" className="px-4 py-2 rounded-md border border-[#2a2118]/25 text-sm hover:border-[#9c3d24] hover:text-[#9c3d24]">
+                  Ask about this room
+                </a>
+              </div>
+            </li>
           ))}
+        </ul>
+      </section>
+
+      <section id="house" className="bg-[#1f3a2c] text-[#f4eee3]">
+        <div className="max-w-6xl mx-auto px-5 py-16 sm:py-24 grid gap-12 md:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <h2 className="font-display text-4xl sm:text-5xl font-semibold">A house, not a hotel.</h2>
+            <p className="mt-5 text-lg leading-relaxed text-[#f4eee3]/75 max-w-sm">
+              The family lives next door. You get the quiet of a home and hosts who answer the phone.
+            </p>
+          </div>
+          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {HOUSE.map(([title, text]) => (
+              <div key={title} className="border-t border-[#f4eee3]/20 pt-4">
+                <dt className="font-display text-xl font-semibold">{title}</dt>
+                <dd className="mt-2 leading-relaxed text-[#f4eee3]/75">{text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      <section id="why" className="bg-white border-y border-stone-200">
-        <div className="max-w-6xl mx-auto px-5 py-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {PERKS.map(([icon, title, text]) => (
-            <div key={title}>
-              <div className="text-3xl mb-3">{icon}</div>
-              <h3 className="font-semibold mb-1">{title}</h3>
-              <p className="text-sm text-stone-600">{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="reviews" className="max-w-6xl mx-auto px-5 py-16">
-        <h2 className="text-3xl font-semibold mb-8">What guests say</h2>
-        <div className="grid gap-6 md:grid-cols-3">
-          {REVIEWS.map(([who, text, stars], i) => (
-            <figure key={i} className="rounded-2xl bg-white border border-stone-200 p-6">
-              <div className="text-amber-500 mb-3">{"★".repeat(stars)}{"☆".repeat(5 - stars)}</div>
-              <blockquote className="text-stone-700 mb-4">“{text}”</blockquote>
-              <figcaption className="text-xs text-stone-400">{who} · demo content</figcaption>
+      <section id="reviews" className="max-w-6xl mx-auto px-5 py-16 sm:py-24">
+        <figure className="max-w-3xl">
+          <blockquote className="font-display text-3xl sm:text-[2.6rem] leading-tight font-medium">
+            “Quiet, clean, and the breakfast on the balcony was the best part of our trip.”
+          </blockquote>
+          <figcaption className="mt-5 text-sm text-[#2a2118]/55">Sample review · demo content</figcaption>
+        </figure>
+        <div className="mt-14 grid gap-10 md:grid-cols-2 max-w-4xl">
+          {[
+            "Easy to find, kind hosts, and a short walk to the beach.",
+            "Book the balcony suite for the sunsets. Worth it.",
+          ].map((t) => (
+            <figure key={t} className="border-t border-[#2a2118]/15 pt-5">
+              <blockquote className="text-lg leading-relaxed">“{t}”</blockquote>
+              <figcaption className="mt-3 text-sm text-[#2a2118]/55">Sample review · demo content</figcaption>
             </figure>
           ))}
         </div>
       </section>
 
-      <section id="enquire" className="bg-emerald-900 text-white">
-        <div className="max-w-6xl mx-auto px-5 py-16 grid gap-10 md:grid-cols-2">
+      <section id="enquire" className="bg-[#9c3d24] text-white">
+        <div className="max-w-6xl mx-auto px-5 py-16 sm:py-24 grid gap-12 md:grid-cols-2">
           <div>
-            <h2 className="text-3xl font-semibold mb-3">Check your dates</h2>
-            <p className="text-white/80 mb-6">
-              Tell us when you&apos;re coming and we&apos;ll reply with availability, usually within a
-              few hours.
+            <h2 className="font-display text-4xl sm:text-5xl font-semibold">Check your dates</h2>
+            <p className="mt-5 text-lg leading-relaxed text-white/80 max-w-sm">
+              Tell us when you&apos;re coming. We reply with availability, usually within a few hours.
             </p>
-            <ul className="space-y-2 text-sm text-white/80">
-              <li>📍 South Goa (sample location)</li>
-              <li>⏰ Check-in 1 PM · Check-out 11 AM</li>
-              <li>🐾 Pets welcome in the Family Cottage</li>
-            </ul>
+            <dl className="mt-10 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-white/85">
+              <dt className="text-white/60">Where</dt>
+              <dd>South Goa (sample location)</dd>
+              <dt className="text-white/60">Check-in</dt>
+              <dd className="tnum">1 PM, check-out 11 AM</dd>
+              <dt className="text-white/60">Pets</dt>
+              <dd>Welcome in the Family Cottage</dd>
+            </dl>
           </div>
           <EnquiryForm rooms={ROOMS.map((r) => r.name)} />
         </div>
       </section>
 
-      <footer className="text-center text-xs text-stone-500 py-8">
+      <footer className="max-w-6xl mx-auto px-5 py-10 text-sm text-[#2a2118]/55">
         Coconut Lane Stays is a fictional business made for this demo. Website by Rameet Khorjuvekar.
       </footer>
     </div>
