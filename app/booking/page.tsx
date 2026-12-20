@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function BookingDemo() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-violet-50 to-white text-slate-800">
+    <div className="min-h-screen bg-[#f7f3ef] text-[#2a211c]">
       <DemoBanner />
       <BookingApp />
     </div>

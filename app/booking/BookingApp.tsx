@@ -127,7 +127,7 @@ export function BookingApp() {
     setBookings((bs) => bs!.filter((b) => b.id !== id));
   }
 
-  if (!bookings) return <div className="p-10 text-slate-400">Loading…</div>;
+  if (!bookings) return <div className="p-10 text-stone-400">Loading…</div>;
   const service = SERVICES.find((s) => s.id === serviceId)!;
   const dayClosed = days.find((d) => d.iso === date)?.closed;
 
@@ -140,17 +140,17 @@ export function BookingApp() {
     <div className="max-w-5xl mx-auto px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
         <div>
-          <h1 className="text-2xl font-semibold">✨ Glow Studio</h1>
-          <p className="text-sm text-slate-500">Salon appointments · open 10 AM – 7 PM · closed Tuesdays</p>
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold">Glow Studio</h1>
+          <p className="text-sm text-stone-500">Salon appointments · open 10 AM – 7 PM · closed Tuesdays</p>
         </div>
-        <div className="inline-flex rounded-full bg-violet-100 p-1 text-sm" role="tablist">
+        <div className="inline-flex rounded-full bg-[#ece3dc] p-1 text-sm" role="tablist">
           {(["customer", "owner"] as const).map((v) => (
             <button
               key={v}
               role="tab"
               aria-selected={view === v}
               onClick={() => setView(v)}
-              className={`px-4 py-1.5 rounded-full ${view === v ? "bg-white shadow text-violet-700 font-medium" : "text-slate-600"}`}
+              className={`px-4 py-1.5 rounded-full ${view === v ? "bg-white shadow text-[#2a211c] font-medium" : "text-stone-600"}`}
             >
               {v === "customer" ? "Book (customer)" : `Owner view (${upcoming.length})`}
             </button>
@@ -162,24 +162,24 @@ export function BookingApp() {
         <div className="grid gap-6 lg:grid-cols-3">
           <form onSubmit={book} className="lg:col-span-2 space-y-6 min-w-0" noValidate>
             <section>
-              <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-3">1 · Service</h2>
+              <h2 className="font-display text-xl font-semibold mb-3">Choose a service</h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 {SERVICES.map((s) => (
                   <button
                     type="button"
                     key={s.id}
                     onClick={() => setServiceId(s.id)}
-                    className={`text-left rounded-xl border p-4 transition ${serviceId === s.id ? "border-violet-500 bg-violet-50 ring-2 ring-violet-200" : "border-slate-200 bg-white hover:border-violet-300"}`}
+                    className={`text-left rounded-md border p-4 transition ${serviceId === s.id ? "border-[#2a211c] bg-[#f1e4dc]" : "border-stone-200 bg-white hover:border-[#2a211c]/50"}`}
                   >
                     <p className="font-medium">{s.name}</p>
-                    <p className="text-sm text-slate-500">{s.minutes} min · {rupees(s.price)}</p>
+                    <p className="text-sm text-stone-500">{s.minutes} min · {rupees(s.price)}</p>
                   </button>
                 ))}
               </div>
             </section>
 
             <section>
-              <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-3">2 · Day</h2>
+              <h2 className="font-display text-xl font-semibold mb-3">Pick a day</h2>
               <div className="flex gap-2 overflow-x-auto pb-1">
                 {days.map((d) => (
                   <button
@@ -187,7 +187,7 @@ export function BookingApp() {
                     key={d.iso}
                     disabled={d.closed}
                     onClick={() => { setDate(d.iso); setTime(null); setError(""); }}
-                    className={`shrink-0 w-16 rounded-xl border py-2 text-center ${d.closed ? "opacity-40 cursor-not-allowed border-slate-200" : date === d.iso ? "border-violet-500 bg-violet-600 text-white" : "border-slate-200 bg-white hover:border-violet-300"}`}
+                    className={`shrink-0 w-16 rounded-md border py-2 text-center ${d.closed ? "opacity-40 cursor-not-allowed border-stone-200" : date === d.iso ? "border-[#2a211c] bg-[#2a211c] text-white" : "border-stone-200 bg-white hover:border-[#2a211c]/50"}`}
                   >
                     <span className="block text-xs">{d.day}</span>
                     <span className="block text-lg font-semibold">{d.num}</span>
@@ -198,9 +198,9 @@ export function BookingApp() {
             </section>
 
             <section>
-              <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-3">3 · Time</h2>
+              <h2 className="font-display text-xl font-semibold mb-3">Pick a time</h2>
               {dayClosed ? (
-                <p className="text-sm text-slate-500">We&apos;re closed on this day.</p>
+                <p className="text-sm text-stone-500">We&apos;re closed on this day.</p>
               ) : (
                 <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
                   {SLOTS.map((s) => {
@@ -211,7 +211,7 @@ export function BookingApp() {
                         key={s}
                         disabled={off}
                         onClick={() => { setTime(s); setError(""); }}
-                        className={`rounded-lg border py-2 text-sm ${off ? "line-through text-slate-300 border-slate-100 cursor-not-allowed" : time === s ? "bg-violet-600 text-white border-violet-600" : "bg-white border-slate-200 hover:border-violet-400"}`}
+                        className={`rounded-lg border py-2 text-sm ${off ? "line-through text-stone-300 border-stone-100 cursor-not-allowed" : time === s ? "bg-[#2a211c] text-white border-[#2a211c]" : "bg-white border-stone-200 hover:border-[#2a211c]/50"}`}
                         aria-label={off ? `${s} unavailable` : `Book ${s}`}
                       >
                         {s}
@@ -224,27 +224,27 @@ export function BookingApp() {
 
             <section className="grid gap-3 sm:grid-cols-2">
               <label className="text-sm">Your name
-                <input value={name} onChange={(e) => { setName(e.target.value); setError(""); }} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-violet-400" />
+                <input value={name} onChange={(e) => { setName(e.target.value); setError(""); }} className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#a5644a]" />
               </label>
               <label className="text-sm">Phone
-                <input value={phone} onChange={(e) => { setPhone(e.target.value); setError(""); }} placeholder="98XXXXXXXX" className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-violet-400" />
+                <input value={phone} onChange={(e) => { setPhone(e.target.value); setError(""); }} placeholder="98XXXXXXXX" className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#a5644a]" />
               </label>
             </section>
             {error && <p className="text-sm text-rose-600" role="alert">{error}</p>}
           </form>
 
-          <aside className="rounded-2xl bg-white border border-slate-200 p-5 h-fit lg:sticky lg:top-6 shadow-sm">
+          <aside className="rounded-lg bg-white border border-stone-200 p-5 h-fit lg:sticky lg:top-6 shadow-sm">
             <h2 className="font-semibold mb-4">Your booking</h2>
             <dl className="text-sm space-y-2 mb-5">
-              <div className="flex justify-between"><dt className="text-slate-500">Service</dt><dd>{service.name}</dd></div>
-              <div className="flex justify-between"><dt className="text-slate-500">Day</dt><dd>{new Date(date + "T00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}</dd></div>
-              <div className="flex justify-between"><dt className="text-slate-500">Time</dt><dd>{time ?? "—"}</dd></div>
+              <div className="flex justify-between"><dt className="text-stone-500">Service</dt><dd>{service.name}</dd></div>
+              <div className="flex justify-between"><dt className="text-stone-500">Day</dt><dd>{new Date(date + "T00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}</dd></div>
+              <div className="flex justify-between"><dt className="text-stone-500">Time</dt><dd>{time ?? "—"}</dd></div>
               <div className="flex justify-between border-t pt-2 font-semibold"><dt>Total</dt><dd>{rupees(service.price)}</dd></div>
             </dl>
-            <button onClick={book} className="w-full py-3 rounded-full bg-violet-600 hover:bg-violet-700 text-white font-semibold disabled:opacity-50" disabled={!!dayClosed}>
+            <button onClick={book} className="w-full py-3 rounded-md bg-[#2a211c] hover:bg-[#3d302a] text-white font-semibold disabled:opacity-50" disabled={!!dayClosed}>
               Confirm booking
             </button>
-            <p className="text-xs text-slate-400 mt-3">Pay at the studio. Free cancellation up to 2 hours before.</p>
+            <p className="text-xs text-stone-400 mt-3">Pay at the studio. Free cancellation up to 2 hours before.</p>
           </aside>
         </div>
       )}
@@ -256,9 +256,9 @@ export function BookingApp() {
             <Stat label="Today" value={String(upcoming.filter((b) => b.date === isoDay(0)).length)} />
             <Stat label="Expected revenue" value={rupees(revenue)} />
           </div>
-          <div className="rounded-2xl bg-white border border-slate-200 overflow-x-auto">
+          <div className="rounded-lg bg-white border border-stone-200 overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-slate-500 text-left">
+              <thead className="bg-stone-50 text-stone-500 text-left">
                 <tr>
                   <th className="px-4 py-3 font-medium">When</th>
                   <th className="px-4 py-3 font-medium">Customer</th>
@@ -270,12 +270,12 @@ export function BookingApp() {
                 {upcoming.map((b) => {
                   const s = SERVICES.find((x) => x.id === b.serviceId);
                   return (
-                    <tr key={b.id} className={`border-t border-slate-100 ${b.createdAt ? "bg-violet-50/60" : ""}`}>
+                    <tr key={b.id} className={`border-t border-stone-100 ${b.createdAt ? "bg-[#f1e4dc]/60" : ""}`}>
                       <td className="px-4 py-3 whitespace-nowrap">
                         {new Date(b.date + "T00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })} · {b.time}
                       </td>
-                      <td className="px-4 py-3">{b.name}<p className="text-xs text-slate-400">{b.phone}</p></td>
-                      <td className="px-4 py-3">{s?.name}<p className="text-xs text-slate-400">{s && rupees(s.price)}</p></td>
+                      <td className="px-4 py-3">{b.name}<p className="text-xs text-stone-400">{b.phone}</p></td>
+                      <td className="px-4 py-3">{s?.name}<p className="text-xs text-stone-400">{s && rupees(s.price)}</p></td>
                       <td className="px-4 py-3 text-right">
                         <button onClick={() => cancel(b.id)} className="text-xs text-rose-600 hover:underline">Cancel</button>
                       </td>
@@ -283,12 +283,12 @@ export function BookingApp() {
                   );
                 })}
                 {upcoming.length === 0 && (
-                  <tr><td colSpan={4} className="px-4 py-8 text-center text-slate-400">No upcoming bookings.</td></tr>
+                  <tr><td colSpan={4} className="px-4 py-8 text-center text-stone-400">No upcoming bookings.</td></tr>
                 )}
               </tbody>
             </table>
           </div>
-          <div className="flex justify-between text-xs text-slate-400">
+          <div className="flex justify-between text-xs text-stone-400">
             <span>New bookings you make are highlighted. Saved in this browser only.</span>
             <button onClick={() => { localStorage.removeItem(KEY); setBookings(sampleBookings()); }} className="underline">Reset demo</button>
           </div>
@@ -297,15 +297,14 @@ export function BookingApp() {
 
       {confirmed && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setConfirmed(null)}>
-          <div className="w-full max-w-sm rounded-2xl bg-white p-6 text-center" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
-            <div className="text-4xl mb-2">✅</div>
+          <div className="w-full max-w-sm rounded-lg bg-white p-6 text-center" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
             <h3 className="font-semibold text-lg mb-1">Booked!</h3>
-            <p className="text-sm text-slate-600 mb-5">
+            <p className="text-sm text-stone-600 mb-5">
               {SERVICES.find((s) => s.id === confirmed.serviceId)?.name} on{" "}
               {new Date(confirmed.date + "T00:00").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short" })} at {confirmed.time}.
               <br />Switch to the owner view to see it in the list.
             </p>
-            <button onClick={() => setConfirmed(null)} className="px-5 py-2 rounded-full bg-violet-600 text-white">Done</button>
+            <button onClick={() => setConfirmed(null)} className="px-5 py-2 rounded-md bg-[#2a211c] text-white">Done</button>
           </div>
         </div>
       )}
@@ -315,9 +314,9 @@ export function BookingApp() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-white border border-slate-200 p-4">
-      <p className="text-xs text-slate-500">{label}</p>
-      <p className="text-2xl font-semibold text-violet-700">{value}</p>
+    <div className="rounded-lg bg-white border border-stone-200 p-4">
+      <p className="text-xs text-stone-500">{label}</p>
+      <p className="font-display text-2xl font-semibold text-[#2a211c] tnum">{value}</p>
     </div>
   );
 }
