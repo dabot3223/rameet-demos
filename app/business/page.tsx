@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DemoBanner } from "@/components/DemoBanner";
+import { AskAssistant } from "./AskAssistant";
 import { EnquiryForm } from "./EnquiryForm";
 import { GoanHouse } from "./GoanHouse";
 
@@ -174,6 +175,7 @@ export default function BusinessDemo() {
       <footer className="max-w-6xl mx-auto px-5 py-10 text-sm text-[#2a2118]/55">
         Coconut Lane Stays is a fictional business made for this demo. Website by Rameet Khorjuvekar.
       </footer>
+      <AskAssistant />
     </div>
   );
 }

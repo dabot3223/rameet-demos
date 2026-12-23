@@ -26,6 +26,14 @@ const DEMOS = [
     text: "Customers choose a service, a day and a free slot. Taken and past slots are blocked, and the owner sees every booking with expected revenue.",
     stack: "React · Next.js · state management",
   },
+  {
+    href: "/business?chat=1",
+    shot: "chatbot",
+    kind: "AI assistant for a website",
+    name: "Ask Coconut Lane",
+    text: "Answers guests’ questions from the homestay’s own information, however they word them. When the answer isn’t there, it says so and opens the enquiry form. The AI model runs in your browser.",
+    stack: "React · Next.js · Transformers.js",
+  },
 ];
 
 export default function Home() {
