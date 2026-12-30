@@ -71,7 +71,7 @@ export function BookingApp() {
 
         <fieldset>
           <legend className="vs-h float-left mb-3 w-full text-3xl sm:text-4xl">What would you like?</legend>
-          <div className="clear-both flex flex-wrap gap-2">
+          <div className="clear-both flex flex-wrap gap-3 text-xl">
             {SERVICES.map((s) => (
               <label key={s} className={chip}>
                 <input type="checkbox" checked={picked.includes(s)} onChange={() => touch(() => setPicked((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s])))} className="sr-only" />
@@ -83,7 +83,7 @@ export function BookingApp() {
 
         <fieldset>
           <legend className="vs-h float-left mb-3 w-full text-3xl sm:text-4xl">Which day?</legend>
-          <div className="clear-both grid min-h-20 grid-cols-4 gap-2 sm:grid-cols-7">
+          <div className="clear-both grid min-h-20 grid-cols-3 gap-3 sm:grid-cols-4">
             {days.map((d) => (
               <label key={d.key} className={`${chip} min-h-20 flex-col px-1 leading-tight`}>
                 <input type="radio" name="day" disabled={d.closed} checked={day === d.key} onChange={() => touch(() => { setDay(d.key); setHour(null); })} className="sr-only" />
@@ -96,9 +96,9 @@ export function BookingApp() {
 
         <fieldset>
           <legend className="vs-h float-left mb-3 w-full text-3xl sm:text-4xl">What time?</legend>
-          <div className="clear-both grid grid-cols-4 gap-2 sm:grid-cols-7">
+          <div className="clear-both grid grid-cols-3 gap-3 text-xl sm:grid-cols-5">
             {HOURS.map((h) => (
-              <label key={h} className={`${chip} px-1`}>
+              <label key={h} className={`${chip} min-h-14 px-1`}>
                 <input type="radio" name="hour" disabled={past(h)} checked={hour === h} onChange={() => touch(() => setHour(h))} className="sr-only" />
                 {clock(h)}
               </label>

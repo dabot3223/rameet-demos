@@ -64,14 +64,15 @@ export default function VinodSample() {
               <figcaption className="mt-2 text-base">Sample photos. Your salon&apos;s photos go here.</figcaption>
             </figure>
             <div className="text-[#1f3fa8]">
-              <h2 className="vs-h text-5xl sm:text-7xl">“My all time fixed salon”</h2>
-              <p className="mt-4 text-xl text-[#171c1a]">Nitish Chauhan, who says he would travel 4 to 5 kilometres to visit.</p>
-              <ul className="mt-10 grid gap-6">
+              <h2 className="flex items-end gap-4"><span className="vs-h tnum text-[8.5rem] leading-[0.75] sm:text-[13rem]">4.6</span><span className="text-xl leading-tight font-semibold sm:text-2xl">out of 5, from<br />90 Google reviews</span></h2>
+              <p className="vs-h mt-10 text-4xl sm:text-5xl">“My all time fixed salon”</p>
+              <p className="mt-2 text-lg text-[#171c1a]">Nitish Chauhan, who says he would travel 4 to 5 kilometres to visit.</p>
+              <ul className="mt-7 grid gap-5">
                 {REVIEWS.map(([q, by]) => (
                   <li key={by}><p className="text-2xl leading-snug font-semibold text-balance">{q}</p><p className="mt-1 text-[#171c1a]">{by}</p></li>
                 ))}
               </ul>
-              <p className="mt-10 text-xl text-[#171c1a]">Rated 4.6 out of 5 from 90 Google reviews. Customers thank Yogesh, Akbar and Suraj by name.</p>
+              <p className="mt-7 text-xl text-[#171c1a]">Customers thank Yogesh, Akbar and Suraj by name.</p>
             </div>
           </div>
           <div className={`${wrap} grid grid-cols-[1.6fr_1fr] gap-3 pb-20 sm:grid-cols-[1.9fr_1fr_1fr] sm:pb-28`}>
