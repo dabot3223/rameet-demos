@@ -45,8 +45,15 @@
 }
 
 /* ---------- The story ---------- */
+@media (pointer: coarse) {
+  .vs.vs {
+    --step: 90svh; /* one swipe */
+  }
+}
 .vs {
   --bar: 4.75rem;
+  --stairs-top: 13rem;
+  --step: 26svh; /* one turn of a mouse wheel */
   --accent: #087f68;
   --panel: #b9c522;
 }
@@ -106,7 +113,7 @@
   right: 0;
   bottom: 0;
   width: 100%;
-  height: min(100%, calc(100% - 13rem));
+  height: calc(100% - var(--stairs-top));
 }
 .vs-door .vs-words,
 .vs-smooth .vs-words {
@@ -141,12 +148,12 @@
   justify-content: center;
 }
 .vs-cutter,
-.vs-foam {
+.vs-comb {
   display: none;
 }
 @media (min-width: 768px) {
-  .vs-stairs {
-    height: 100%;
+  .vs {
+    --stairs-top: 0px;
   }
   .vs-mirror {
     top: 50%;
@@ -166,8 +173,26 @@
 }
 
 /* Live: one fixed stage, scenes stacked on it, each arriving with --t from 0 to 1. */
+/* One swipe, one scene: the page stops at each scene. Below the story it scrolls freely. */
+html.vs-snap {
+  scroll-snap-type: y mandatory;
+}
+.vs-stop {
+  display: none;
+}
+.vs-live .vs-stop {
+  display: block;
+  position: absolute;
+  top: calc((100% - (100dvh - var(--bar))) * var(--i) / 6);
+  width: 1px;
+  height: 1px;
+  scroll-margin-top: var(--bar);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
 .vs-live.vs-story {
-  height: 720svh;
+  position: relative;
+  height: calc(100dvh - var(--bar) + 6 * var(--step));
 }
 .vs-live .vs-stage {
   position: sticky;
@@ -175,6 +200,7 @@
   height: calc(100svh - var(--bar));
   height: calc(100dvh - var(--bar));
   overflow: hidden;
+  container-type: size;
 }
 .vs-live .vs-scene {
   --t: 0;
@@ -198,9 +224,11 @@
 }
 /* 1. The scissors cut up the middle and the screen parts. */
 .vs-live .vs-door .vs-clip {
-  --y: calc(100% - clamp(0, calc(var(--t) * 2.1), 1) * 100%);
-  --low: calc(clamp(0, calc(var(--t) * 1.25 - 0.12), 1) * 52%);
-  --high: calc(clamp(0, calc(var(--t) * 1.9 - 0.9), 1) * 52%);
+  --cut: clamp(0, calc(var(--t) * 2.1), 1);
+  --part: clamp(0, calc(var(--t) * 2 - 0.9), 1);
+  --y: calc(100% - var(--cut) * 100%);
+  --low: calc(var(--cut) * 3% + var(--part) * 49%);
+  --high: calc(var(--part) * 52%);
   clip-path: polygon(calc(50% - var(--low)) 100%, calc(50% - var(--high)) var(--y), calc(50% + var(--high)) var(--y), calc(50% + var(--low)) 100%);
 }
 .vs-live .vs-cutter {
@@ -218,87 +246,109 @@
 .vs-blade-flip {
   transform: rotate(calc(sin(var(--t, 0) * 42rad) * -9deg));
 }
-/* 2. Stair steps rise. */
+/* 2. The door at the top of the stairs swings open and we walk in. --u is one unit of the stairs drawing. */
 .vs-live .vs-wash .vs-clip {
-  --s: calc(var(--t) * 1.62);
-  --a: calc(100% - clamp(0, var(--s), 1) * 100%);
-  --b: calc(100% - clamp(0, calc(var(--s) - 0.12), 1) * 100%);
-  --c: calc(100% - clamp(0, calc(var(--s) - 0.24), 1) * 100%);
-  --d: calc(100% - clamp(0, calc(var(--s) - 0.36), 1) * 100%);
-  --e: calc(100% - clamp(0, calc(var(--s) - 0.48), 1) * 100%);
-  --f: calc(100% - clamp(0, calc(var(--s) - 0.6), 1) * 100%);
-  clip-path: polygon(0 100%, 0 var(--f), 16.7% var(--f), 16.7% var(--e), 33.4% var(--e), 33.4% var(--d), 50% var(--d), 50% var(--c), 66.7% var(--c), 66.7% var(--b), 83.4% var(--b), 83.4% var(--a), 100% var(--a), 100% 100%);
+  --u: calc(min(100cqw, 100cqh - var(--stairs-top)) / 700);
+  --open: clamp(0, calc(var(--t) * 3.4), 1);
+  --walk: clamp(0, calc(var(--t) * 1.5 - 0.5), 1);
+  --rest: calc(1 - var(--walk));
+  clip-path: inset(
+    calc((100cqh - 640 * var(--u)) * var(--rest))
+    calc((30 + 122 * (1 - var(--open))) * var(--u) * var(--rest))
+    calc(420 * var(--u) * var(--rest))
+    calc((100cqw - 152 * var(--u)) * var(--rest))
+  );
 }
-/* 3. Foam rises over the basin. */
+.vs-live .vs-wash .vs-picture {
+  filter: brightness(calc(1.5 - 0.88 * var(--t)));
+}
+/* 3. A comb is drawn across, from wash to cut. */
 .vs-live .vs-cut .vs-clip {
-  clip-path: inset(clamp(0%, calc((1 - var(--t)) * (100% + 12rem) - 5.5rem), 100%) 0 0 0);
+  clip-path: inset(0 calc(100% - clamp(0%, calc(var(--t) * (100% + 9rem) - 3rem), 100%)) 0 0);
 }
-.vs-live .vs-foam {
-  --drift: calc(var(--t) * 7rem);
+.vs-live .vs-comb {
   display: block;
   position: absolute;
-  top: calc((1 - var(--t)) * (100% + 12rem) - 11rem);
-  right: 0;
-  left: 0;
-  height: 11rem;
+  top: -1rem;
+  bottom: -1rem;
+  left: calc(var(--t) * (100% + 9rem) - 9rem);
+  width: 9rem;
   background:
-    radial-gradient(circle at 4.2rem 1.5rem, #fff 0.6rem, transparent 0.65rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 13.4rem 1.5rem, #fff 0.6rem, transparent 0.62rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 23.3rem 1.9rem, #fff 0.9rem, transparent 0.93rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 32.2rem 1.3rem, #fff 0.6rem, transparent 0.65rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 41.0rem 1.3rem, #fff 0.6rem, transparent 0.63rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 2.4rem 5.2rem, #fff 3.0rem, transparent 3.11rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 6.0rem 4.8rem, #fff 3.0rem, transparent 3.02rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 10.7rem 5.3rem, #fff 2.8rem, transparent 2.90rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 14.2rem 5.1rem, #fff 3.0rem, transparent 3.08rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 18.8rem 4.7rem, #fff 2.9rem, transparent 2.93rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 22.6rem 5.3rem, #fff 2.7rem, transparent 2.79rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 27.2rem 4.8rem, #fff 3.0rem, transparent 3.07rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 31.4rem 5.3rem, #fff 3.0rem, transparent 3.10rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 35.6rem 4.9rem, #fff 3.0rem, transparent 3.05rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 39.7rem 4.7rem, #fff 2.8rem, transparent 2.88rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 44.0rem 4.6rem, #fff 2.6rem, transparent 2.67rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 2.0rem 6.8rem, #fff 2.3rem, transparent 2.39rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 5.7rem 6.9rem, #fff 2.6rem, transparent 2.68rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 9.3rem 6.9rem, #fff 2.9rem, transparent 2.96rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 13.5rem 6.8rem, #fff 2.4rem, transparent 2.48rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 17.5rem 6.9rem, #fff 2.5rem, transparent 2.57rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 21.5rem 6.7rem, #fff 2.6rem, transparent 2.70rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 24.6rem 7.2rem, #fff 2.3rem, transparent 2.40rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 28.5rem 6.9rem, #fff 2.7rem, transparent 2.73rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 32.5rem 6.6rem, #fff 2.4rem, transparent 2.47rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 36.8rem 7.4rem, #fff 2.7rem, transparent 2.78rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 40.7rem 6.6rem, #fff 2.7rem, transparent 2.80rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 44.1rem 7.2rem, #fff 2.5rem, transparent 2.53rem) var(--drift) 0 / 46rem 100% repeat-x,
-    linear-gradient(#fff, #fff) 0 5rem / 100% 2rem no-repeat,
-    radial-gradient(circle at 3.0rem 3.9rem, #dcefea 2.5rem, transparent 2.59rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 7.5rem 3.5rem, #dcefea 2.9rem, transparent 2.91rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 12.4rem 3.6rem, #dcefea 2.6rem, transparent 2.62rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 17.7rem 3.3rem, #dcefea 3.0rem, transparent 3.03rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 22.7rem 4.0rem, #dcefea 2.2rem, transparent 2.30rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 27.9rem 3.4rem, #dcefea 2.5rem, transparent 2.55rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 33.1rem 3.5rem, #dcefea 3.0rem, transparent 3.05rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 37.9rem 3.5rem, #dcefea 2.2rem, transparent 2.31rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 43.1rem 3.3rem, #dcefea 2.7rem, transparent 2.80rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 2.6rem 8.6rem, #dcefea 2.2rem, transparent 2.25rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 8.7rem 8.5rem, #dcefea 1.9rem, transparent 1.96rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 14.9rem 8.3rem, #dcefea 2.1rem, transparent 2.19rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 20.0rem 8.0rem, #dcefea 2.0rem, transparent 2.05rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 25.6rem 8.5rem, #dcefea 2.1rem, transparent 2.20rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 31.6rem 8.0rem, #dcefea 2.5rem, transparent 2.52rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 37.1rem 8.1rem, #dcefea 2.0rem, transparent 2.06rem) var(--drift) 0 / 46rem 100% repeat-x,
-    radial-gradient(circle at 43.5rem 8.1rem, #dcefea 2.0rem, transparent 2.05rem) var(--drift) 0 / 46rem 100% repeat-x;
+    linear-gradient(#b9c522, #b9c522) 100% 0 / 3rem 100% no-repeat,
+    repeating-linear-gradient(#b9c522 0 0.42rem, transparent 0.42rem 1rem) 0 0 / 6.2rem 100% no-repeat;
 }
-/* 4. Cut strands fall. */
+/* 4. Hair falls. */
 .vs-live .vs-smooth .vs-clip {
-  --s: calc(var(--t) * 1.6);
-  --a: calc(clamp(0, calc(var(--s) - 0.22), 1) * 100%);
-  --b: calc(clamp(0, var(--s), 1) * 100%);
-  --c: calc(clamp(0, calc(var(--s) - 0.42), 1) * 100%);
-  --d: calc(clamp(0, calc(var(--s) - 0.1), 1) * 100%);
-  --e: calc(clamp(0, calc(var(--s) - 0.55), 1) * 100%);
-  --f: calc(clamp(0, calc(var(--s) - 0.3), 1) * 100%);
-  clip-path: polygon(0 0, 0 var(--a), 11% var(--a), 11% var(--d), 21% var(--d), 21% var(--c), 34% var(--c), 34% var(--b), 45% var(--b), 45% var(--e), 57% var(--e), 57% var(--f), 68% var(--f), 68% var(--d), 79% var(--d), 79% var(--c), 90% var(--c), 90% var(--a), 100% var(--a), 100% 0);
+  clip-path: polygon(0 0,
+    0.00% calc(clamp(0, calc(var(--t) * 1.55 - 0.11), 1.05) * 100% - 1.4rem),
+    2.94% calc(clamp(0, calc(var(--t) * 1.55 - 0.11), 1.05) * 100%),
+    2.94% calc(clamp(0, calc(var(--t) * 1.55 - 0.48), 1.05) * 100% - 1.4rem),
+    5.88% calc(clamp(0, calc(var(--t) * 1.55 - 0.48), 1.05) * 100%),
+    5.88% calc(clamp(0, calc(var(--t) * 1.55 - 0.06), 1.05) * 100% - 1.4rem),
+    8.82% calc(clamp(0, calc(var(--t) * 1.55 - 0.06), 1.05) * 100%),
+    8.82% calc(clamp(0, calc(var(--t) * 1.55 - 0.35), 1.05) * 100% - 1.4rem),
+    11.76% calc(clamp(0, calc(var(--t) * 1.55 - 0.35), 1.05) * 100%),
+    11.76% calc(clamp(0, calc(var(--t) * 1.55 - 0.04), 1.05) * 100% - 1.4rem),
+    14.71% calc(clamp(0, calc(var(--t) * 1.55 - 0.04), 1.05) * 100%),
+    14.71% calc(clamp(0, calc(var(--t) * 1.55 - 0.12), 1.05) * 100% - 1.4rem),
+    17.65% calc(clamp(0, calc(var(--t) * 1.55 - 0.12), 1.05) * 100%),
+    17.65% calc(clamp(0, calc(var(--t) * 1.55 - 0.50), 1.05) * 100% - 1.4rem),
+    20.59% calc(clamp(0, calc(var(--t) * 1.55 - 0.50), 1.05) * 100%),
+    20.59% calc(clamp(0, calc(var(--t) * 1.55 - 0.10), 1.05) * 100% - 1.4rem),
+    23.53% calc(clamp(0, calc(var(--t) * 1.55 - 0.10), 1.05) * 100%),
+    23.53% calc(clamp(0, calc(var(--t) * 1.55 - 0.32), 1.05) * 100% - 1.4rem),
+    26.47% calc(clamp(0, calc(var(--t) * 1.55 - 0.32), 1.05) * 100%),
+    26.47% calc(clamp(0, calc(var(--t) * 1.55 - 0.23), 1.05) * 100% - 1.4rem),
+    29.41% calc(clamp(0, calc(var(--t) * 1.55 - 0.23), 1.05) * 100%),
+    29.41% calc(clamp(0, calc(var(--t) * 1.55 - 0.23), 1.05) * 100% - 1.4rem),
+    32.35% calc(clamp(0, calc(var(--t) * 1.55 - 0.23), 1.05) * 100%),
+    32.35% calc(clamp(0, calc(var(--t) * 1.55 - 0.25), 1.05) * 100% - 1.4rem),
+    35.29% calc(clamp(0, calc(var(--t) * 1.55 - 0.25), 1.05) * 100%),
+    35.29% calc(clamp(0, calc(var(--t) * 1.55 - 0.10), 1.05) * 100% - 1.4rem),
+    38.24% calc(clamp(0, calc(var(--t) * 1.55 - 0.10), 1.05) * 100%),
+    38.24% calc(clamp(0, calc(var(--t) * 1.55 - 0.42), 1.05) * 100% - 1.4rem),
+    41.18% calc(clamp(0, calc(var(--t) * 1.55 - 0.42), 1.05) * 100%),
+    41.18% calc(clamp(0, calc(var(--t) * 1.55 - 0.04), 1.05) * 100% - 1.4rem),
+    44.12% calc(clamp(0, calc(var(--t) * 1.55 - 0.04), 1.05) * 100%),
+    44.12% calc(clamp(0, calc(var(--t) * 1.55 - 0.12), 1.05) * 100% - 1.4rem),
+    47.06% calc(clamp(0, calc(var(--t) * 1.55 - 0.12), 1.05) * 100%),
+    47.06% calc(clamp(0, calc(var(--t) * 1.55 - 0.01), 1.05) * 100% - 1.4rem),
+    50.00% calc(clamp(0, calc(var(--t) * 1.55 - 0.01), 1.05) * 100%),
+    50.00% calc(clamp(0, calc(var(--t) * 1.55 - 0.13), 1.05) * 100% - 1.4rem),
+    52.94% calc(clamp(0, calc(var(--t) * 1.55 - 0.13), 1.05) * 100%),
+    52.94% calc(clamp(0, calc(var(--t) * 1.55 - 0.20), 1.05) * 100% - 1.4rem),
+    55.88% calc(clamp(0, calc(var(--t) * 1.55 - 0.20), 1.05) * 100%),
+    55.88% calc(clamp(0, calc(var(--t) * 1.55 - 0.45), 1.05) * 100% - 1.4rem),
+    58.82% calc(clamp(0, calc(var(--t) * 1.55 - 0.45), 1.05) * 100%),
+    58.82% calc(clamp(0, calc(var(--t) * 1.55 - 0.19), 1.05) * 100% - 1.4rem),
+    61.76% calc(clamp(0, calc(var(--t) * 1.55 - 0.19), 1.05) * 100%),
+    61.76% calc(clamp(0, calc(var(--t) * 1.55 - 0.06), 1.05) * 100% - 1.4rem),
+    64.71% calc(clamp(0, calc(var(--t) * 1.55 - 0.06), 1.05) * 100%),
+    64.71% calc(clamp(0, calc(var(--t) * 1.55 - 0.13), 1.05) * 100% - 1.4rem),
+    67.65% calc(clamp(0, calc(var(--t) * 1.55 - 0.13), 1.05) * 100%),
+    67.65% calc(clamp(0, calc(var(--t) * 1.55 - 0.50), 1.05) * 100% - 1.4rem),
+    70.59% calc(clamp(0, calc(var(--t) * 1.55 - 0.50), 1.05) * 100%),
+    70.59% calc(clamp(0, calc(var(--t) * 1.55 - 0.03), 1.05) * 100% - 1.4rem),
+    73.53% calc(clamp(0, calc(var(--t) * 1.55 - 0.03), 1.05) * 100%),
+    73.53% calc(clamp(0, calc(var(--t) * 1.55 - 0.31), 1.05) * 100% - 1.4rem),
+    76.47% calc(clamp(0, calc(var(--t) * 1.55 - 0.31), 1.05) * 100%),
+    76.47% calc(clamp(0, calc(var(--t) * 1.55 - 0.19), 1.05) * 100% - 1.4rem),
+    79.41% calc(clamp(0, calc(var(--t) * 1.55 - 0.19), 1.05) * 100%),
+    79.41% calc(clamp(0, calc(var(--t) * 1.55 - 0.33), 1.05) * 100% - 1.4rem),
+    82.35% calc(clamp(0, calc(var(--t) * 1.55 - 0.33), 1.05) * 100%),
+    82.35% calc(clamp(0, calc(var(--t) * 1.55 - 0.17), 1.05) * 100% - 1.4rem),
+    85.29% calc(clamp(0, calc(var(--t) * 1.55 - 0.17), 1.05) * 100%),
+    85.29% calc(clamp(0, calc(var(--t) * 1.55 - 0.35), 1.05) * 100% - 1.4rem),
+    88.24% calc(clamp(0, calc(var(--t) * 1.55 - 0.35), 1.05) * 100%),
+    88.24% calc(clamp(0, calc(var(--t) * 1.55 - 0.25), 1.05) * 100% - 1.4rem),
+    91.18% calc(clamp(0, calc(var(--t) * 1.55 - 0.25), 1.05) * 100%),
+    91.18% calc(clamp(0, calc(var(--t) * 1.55 - 0.32), 1.05) * 100% - 1.4rem),
+    94.12% calc(clamp(0, calc(var(--t) * 1.55 - 0.32), 1.05) * 100%),
+    94.12% calc(clamp(0, calc(var(--t) * 1.55 - 0.45), 1.05) * 100% - 1.4rem),
+    97.06% calc(clamp(0, calc(var(--t) * 1.55 - 0.45), 1.05) * 100%),
+    97.06% calc(clamp(0, calc(var(--t) * 1.55 - 0.29), 1.05) * 100% - 1.4rem),
+    100.00% calc(clamp(0, calc(var(--t) * 1.55 - 0.29), 1.05) * 100%),
+    100% 0);
 }
 /* 5. The mirror opens. */
 .vs-live .vs-look .vs-clip {
@@ -334,7 +384,7 @@
 
 /* ---------- Booking: the slip ---------- */
 .vs-slip {
-  background: #fffdf6;
+  background: #ffc629;
   -webkit-mask: radial-gradient(circle 0.5rem at 50% 100%, transparent 98%, #000) 0 0 / 1.5rem 100%;
   mask: radial-gradient(circle 0.5rem at 50% 100%, transparent 98%, #000) 0 0 / 1.5rem 100%;
 }

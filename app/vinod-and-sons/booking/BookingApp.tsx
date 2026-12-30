@@ -18,7 +18,7 @@ function nextDays(now: Date): Day[] {
 }
 
 const chip =
-  "flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-white px-4 py-2 text-center text-[#171c1a] has-checked:bg-[#171c1a] has-checked:font-bold has-checked:text-white has-disabled:cursor-not-allowed has-disabled:bg-black/8 has-disabled:text-[#171c1a]/75 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#171c1a]";
+  "flex min-h-12 cursor-pointer items-center justify-center border-2 border-[#171c1a]/35 bg-white px-4 py-2 text-center text-[#171c1a] has-checked:border-[#171c1a] has-checked:bg-[#171c1a] has-checked:font-bold has-checked:text-white has-disabled:cursor-not-allowed has-disabled:border-transparent has-disabled:bg-black/6 has-disabled:text-[#171c1a]/75 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#171c1a]";
 
 export function BookingApp() {
   const [days, setDays] = useState<Day[]>([]);
@@ -51,14 +51,15 @@ export function BookingApp() {
         e.preventDefault();
         setNote(missing || "This is a sample, so nothing was sent. On the finished website, this opens WhatsApp with your slip ready to send to the salon.");
       }}
-      className="mx-auto grid max-w-6xl gap-10 px-5 pb-20 lg:grid-cols-[1.5fr_1fr]"
+      className="mx-auto max-w-6xl pb-14 sm:px-5 sm:pb-20"
+    ><div className="grid bg-[#fffdf6] lg:grid-cols-[1.7fr_1fr]"
     >
-      <div className="grid content-start gap-9">
+      <div className="grid content-start divide-y-2 divide-dotted divide-[#171c1a]/30 px-5 sm:px-10 [&>fieldset]:min-w-0 [&>fieldset]:py-7 sm:[&>fieldset]:py-9">
         <fieldset>
-          <legend className="vs-h text-3xl">Who is it for?</legend>
-          <div className="mt-3 grid grid-cols-2 gap-3">
+          <legend className="vs-h float-left mb-3 w-full text-3xl sm:text-4xl">Who is it for?</legend>
+          <div className="clear-both grid grid-cols-2 gap-3">
             {(["Ladies", "Gents"] as const).map((w) => (
-              <label key={w} className="group relative block h-44 cursor-pointer overflow-hidden rounded-2xl outline-[#171c1a] has-checked:outline-5 has-focus-visible:outline-5 has-focus-visible:outline-[#171c1a] sm:h-60">
+              <label key={w} className="group relative block h-48 cursor-pointer overflow-hidden outline-[#171c1a] has-checked:outline-5 has-focus-visible:outline-5 has-focus-visible:outline-[#171c1a] sm:h-72">
                 <input type="radio" name="who" checked={who === w} onChange={() => touch(() => setWho(w))} className="sr-only" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img {...photo(w === "Ladies" ? "yellowWall" : "checked")} alt="" sizes="(min-width: 1024px) 340px, 46vw" className="h-full w-full object-cover object-[50%_30%]" />
@@ -69,8 +70,8 @@ export function BookingApp() {
         </fieldset>
 
         <fieldset>
-          <legend className="vs-h text-3xl">What would you like?</legend>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <legend className="vs-h float-left mb-3 w-full text-3xl sm:text-4xl">What would you like?</legend>
+          <div className="clear-both flex flex-wrap gap-2">
             {SERVICES.map((s) => (
               <label key={s} className={chip}>
                 <input type="checkbox" checked={picked.includes(s)} onChange={() => touch(() => setPicked((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s])))} className="sr-only" />
@@ -80,11 +81,11 @@ export function BookingApp() {
           </div>
         </fieldset>
 
-        <fieldset className="min-w-0">
-          <legend className="vs-h text-3xl">Which day?</legend>
-          <div className="mt-3 grid min-h-20 grid-cols-4 gap-2 sm:grid-cols-7">
+        <fieldset>
+          <legend className="vs-h float-left mb-3 w-full text-3xl sm:text-4xl">Which day?</legend>
+          <div className="clear-both grid min-h-20 grid-cols-4 gap-2 sm:grid-cols-7">
             {days.map((d) => (
-              <label key={d.key} className={`${chip} min-h-20 flex-col rounded-2xl px-1 leading-tight`}>
+              <label key={d.key} className={`${chip} min-h-20 flex-col px-1 leading-tight`}>
                 <input type="radio" name="day" disabled={d.closed} checked={day === d.key} onChange={() => touch(() => { setDay(d.key); setHour(null); })} className="sr-only" />
                 <span className="text-xl">{d.today ? "Today" : d.week}</span>
                 <span className="text-base font-normal">{d.closed ? "Closed" : d.date}</span>
@@ -94,8 +95,8 @@ export function BookingApp() {
         </fieldset>
 
         <fieldset>
-          <legend className="vs-h text-3xl">What time?</legend>
-          <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7">
+          <legend className="vs-h float-left mb-3 w-full text-3xl sm:text-4xl">What time?</legend>
+          <div className="clear-both grid grid-cols-4 gap-2 sm:grid-cols-7">
             {HOURS.map((h) => (
               <label key={h} className={`${chip} px-1`}>
                 <input type="radio" name="hour" disabled={past(h)} checked={hour === h} onChange={() => touch(() => setHour(h))} className="sr-only" />
@@ -107,8 +108,8 @@ export function BookingApp() {
         </fieldset>
       </div>
 
-      <div className="lg:sticky lg:top-12 lg:self-start">
-        <div className="vs-slip px-6 pt-6 pb-10 text-[#171c1a]">
+      <div className="bg-[#171c1a] px-5 py-8 sm:px-8 sm:py-10">
+        <div className="vs-slip lg:sticky lg:top-12 px-6 pt-6 pb-10 text-[#171c1a]">
           <p className="vs-sign text-4xl">Vinod &amp; Sons</p>
           <dl className="mt-5 grid gap-3">
             {[
@@ -131,6 +132,6 @@ export function BookingApp() {
           <p role="status" className="mt-3 empty:hidden">{note}</p>
         </div>
       </div>
-    </form>
+    </div></form>
   );
 }

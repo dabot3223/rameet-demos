@@ -6,7 +6,7 @@ import { BookingApp } from "./BookingApp";
 export default function BookingVersion() {
   return (
     <div className="bg-[#ffc629] text-[#171c1a]">
-      <header className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-x-10 gap-y-4 px-5 pt-8 pb-10">
+      <header className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-x-10 gap-y-4 px-5 pt-6 pb-7">
         <div>
           <p className="vs-sign text-4xl">Vinod &amp; Sons</p>
           <h1 className="vs-h mt-3 text-5xl sm:text-7xl">Book your chair.</h1>

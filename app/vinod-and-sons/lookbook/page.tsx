@@ -17,52 +17,50 @@ export default function LookbookVersion() {
   return (
     <div className="bg-[#f4c9b8] text-[#1d1512] [--accent:#b82c14]">
       <main>
-        <section className="relative">
-          <div className="grid grid-cols-2">
-            <img {...photo("redHero")} alt={photo("redHero").alt} sizes="(min-width: 768px) 60vw, 130vw" fetchPriority="high" className="h-[58svh] max-h-[52rem] w-full object-cover object-[66%_30%] md:h-[78svh]" />
-            <img {...photo("textured")} alt={photo("textured").alt} sizes="(min-width: 768px) 50vw, 70vw" fetchPriority="high" className="h-[58svh] max-h-[52rem] w-full object-cover object-[50%_30%] brightness-90 md:h-[78svh]" />
+        <section className="mx-auto max-w-7xl px-5 pt-5 pb-16 sm:pt-8 sm:pb-24">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-1">
+            <p className="vs-sign text-[3.2rem] text-[#b82c14] sm:text-8xl">Vinod &amp; Sons</p>
+            <p className="text-lg sm:pb-2 sm:text-xl"><Status /></p>
           </div>
-          <h1 className="vs-sign absolute inset-x-0 bottom-0 pb-3 text-center text-[17.5vw] whitespace-nowrap text-white">Vinod &amp; Sons</h1>
-        </section>
-
-        <section className="mx-auto grid max-w-6xl items-end gap-8 px-5 pt-12 pb-16 md:grid-cols-2">
-          <p className="vs-h text-4xl sm:text-6xl">Hair for ladies and gents, one floor up in Vasco Arcade.</p>
-          <div className="text-xl md:justify-self-end">
-            <p><Status /></p>
-            <p className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
-              <a href="#ask" className="bg-[#1d1512] px-6 py-3 font-semibold text-white hover:bg-[#d8361b]">Ask for a time</a>
-              <a href={TEL} className="tnum py-3 underline underline-offset-4">Call 80071 27171</a>
-            </p>
+          <div className="mt-4 grid grid-cols-[1.55fr_1fr] items-end gap-3 sm:mt-6 sm:gap-5 md:grid-cols-[1.7fr_1fr]">
+            <img {...photo("redHero")} alt={photo("redHero").alt} sizes="(min-width: 768px) 800px, 90vw" fetchPriority="high" className="h-[46svh] w-full object-cover object-[66%_30%] md:h-[66svh]" />
+            <div>
+              <h1 className="vs-h mb-5 hidden text-3xl md:block lg:text-4xl">Hair for ladies and gents, one floor up in Vasco Arcade.</h1>
+              <img {...photo("textured")} alt={photo("textured").alt} sizes="(min-width: 768px) 460px, 45vw" fetchPriority="high" className="h-[34svh] w-full object-cover object-[50%_25%] md:h-[44svh] md:object-[50%_34%]" />
+            </div>
           </div>
+          <p className="vs-h mt-5 text-[2rem] md:hidden">Hair for ladies and gents, one floor up in Vasco Arcade.</p>
+          <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-xl">
+            <a href="#ask" className="bg-[#1d1512] px-6 py-3 font-semibold text-white hover:bg-[#b82c14]">Ask for a time</a>
+            <a href={TEL} className="tnum py-3 underline underline-offset-4">Call 80071 27171</a>
+          </p>
         </section>
 
         <section aria-label="Looks">
           <ul className="vs-swipe px-5 pb-4" tabIndex={0} aria-label="Swipe through looks">
-            {LOOKS.map(([p, label]) => (
-              <li key={p} className="w-[78vw] max-w-[30rem]">
-                <img {...photo(p)} alt={photo(p).alt} loading="lazy" sizes="(min-width: 640px) 480px, 78vw" className="aspect-[4/5] w-full object-cover" />
-                <p className="mt-3 text-2xl font-semibold">{label}</p>
+            {LOOKS.map(([p, label], i) => (
+              <li key={p} className={i % 2 ? "w-[52vw] max-w-[19rem] self-end" : "w-[74vw] max-w-[31rem]"}>
+                <img {...photo(p)} alt={photo(p).alt} loading="lazy" sizes="(min-width: 640px) 480px, 78vw" className={`w-full object-cover ${i % 2 ? "aspect-[3/4]" : "aspect-[5/6]"}`} />
+                <p className="mt-3 text-xl font-semibold sm:text-2xl">{label}</p>
               </li>
             ))}
           </ul>
           <p className="px-5 text-base">Sample photos. Photos of your own work go here.</p>
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 py-20 sm:py-32">
-          <p className="vs-h text-5xl text-[#a82410] sm:text-8xl">{REVIEWS[0][0]}</p>
-          <p className="mt-4 text-xl">{REVIEWS[0][1]}. Rated 4.6 from 90 Google reviews.</p>
-        </section>
-
-        <section className="grid md:grid-cols-2">
-          <img {...photo("lengths")} alt={photo("lengths").alt} loading="lazy" sizes="(min-width: 768px) 50vw, 100vw" className="h-full min-h-80 w-full object-cover" />
-          <div className="bg-[#d8361b] px-5 py-14 text-white sm:px-12 sm:py-20">
-            <h2 className="vs-h text-5xl sm:text-6xl">Prices</h2>
-            <dl className="mt-8 grid gap-3 text-2xl">
+        <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:py-28 md:grid-cols-[1.5fr_1fr] md:gap-20">
+          <div>
+            <h2 className="vs-sign text-6xl text-[#b82c14] sm:text-7xl">Prices</h2>
+            <dl className="mt-6">
               {SERVICES.map((s) => (
-                <div key={s} className="flex justify-between gap-4"><dt className="font-semibold">{s}</dt><dd className="whitespace-nowrap">₹ your price</dd></div>
+                <div key={s} className="flex items-baseline justify-between gap-4 py-2 sm:py-3"><dt className="vs-h text-[2rem] sm:text-6xl">{s}</dt><dd className="text-lg whitespace-nowrap sm:text-2xl">₹ your price</dd></div>
               ))}
             </dl>
           </div>
+          <figure className="max-md:pl-[22vw]">
+            <img {...photo("lengths")} alt={photo("lengths").alt} loading="lazy" sizes="(min-width: 768px) 440px, 72vw" className="aspect-[3/4] w-full object-cover" />
+            <figcaption className="mt-5"><span className="block text-2xl leading-snug font-semibold text-[#a82410]">{REVIEWS[0][0]}</span><span className="mt-2 block">{REVIEWS[0][1]}. Rated 4.6 from 90 Google reviews.</span></figcaption>
+          </figure>
         </section>
 
         <section id="ask" className="scroll-mt-6 bg-white">

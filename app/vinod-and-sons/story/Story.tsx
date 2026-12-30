@@ -5,7 +5,8 @@ import { photo } from "../photos";
 import { PlainScissors } from "../Scissors";
 
 const LAST = 6;
-const HOLD = 0.44; // share of each step where the scene rests before the next one arrives
+const HOLD = 0.1; // share of each step where the scene rests before the next one arrives
+const SPEED = 0.85; // scenes per second at most, so a fast swipe still shows every transition
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 /**
@@ -24,11 +25,13 @@ export function Story({ children }: { children: React.ReactNode }) {
     let frame = 0;
     let current = -1;
     let before = 0;
+    let settle = 0;
+    const page = document.documentElement;
 
     const target = () => {
       const step = (el.offsetHeight - st.offsetHeight) / LAST;
       const top = parseFloat(getComputedStyle(st).top) || 0;
-      return Math.min(LAST, Math.max(0, (top - el.getBoundingClientRect().top) / step));
+      return Math.max(0, (top - el.getBoundingClientRect().top) / step);
     };
     const draw = () => {
       const t = scenes.map((_, i) => (i === 0 ? 1 : clamp((current - (i - 1) - HOLD) / (1 - HOLD))));
@@ -39,25 +42,45 @@ export function Story({ children }: { children: React.ReactNode }) {
       });
     };
     const tick = (now: number) => {
-      const to = target();
+      const to = Math.min(LAST, target());
       const gap = to - current;
-      // Ease small movements; a menu jump lands straight on its place.
-      if (current < 0 || Math.abs(gap) > 1.6 || Math.abs(gap) < 0.0008) current = to;
-      else current += gap * (1 - Math.exp(-Math.min(50, now - before) / 95));
+      const dt = Math.min(50, now - before);
+      // Follow the finger, but never faster than SPEED. When the story is off screen (a menu jump), just catch up.
+      const away = el.getBoundingClientRect().bottom < 80;
+      if (current < 0 || away || Math.abs(gap) < 0.0008) current = to;
+      else {
+        const most = (SPEED * dt) / 1000;
+        current += Math.max(-most, Math.min(most, gap * (1 - Math.exp(-dt / 95))));
+      }
       before = now;
       draw();
       frame = current === to ? 0 : requestAnimationFrame(tick);
     };
+    const release = () => page.classList.remove("vs-snap");
+    const link = (e: MouseEvent) => {
+      if ((e.target as Element).closest?.('a[href^="#"]')) release();
+    };
+    // Stops hold only while the story plays. Once its last scene has settled, the page scrolls freely again.
+    const stops = () => {
+      clearTimeout(settle);
+      const at = target();
+      if (at < LAST - 0.05) page.classList.add("vs-snap");
+      else settle = window.setTimeout(() => (at > LAST + 0.05 || current > LAST - 0.02 ? release() : stops()), 180);
+    };
     const wake = () => {
+      stops();
       if (frame) return;
       before = performance.now();
       frame = requestAnimationFrame(tick);
     };
     const stop = () => {
       cancelAnimationFrame(frame);
+      clearTimeout(settle);
+      release();
       frame = 0;
       removeEventListener("scroll", wake);
       removeEventListener("resize", wake);
+      document.removeEventListener("click", link, true);
     };
     const start = () => {
       stop();
@@ -66,6 +89,7 @@ export function Story({ children }: { children: React.ReactNode }) {
         current = -1;
         addEventListener("scroll", wake, { passive: true });
         addEventListener("resize", wake);
+        document.addEventListener("click", link, true);
         wake();
       } else {
         scenes.forEach((s) => s.removeAttribute("style"));
@@ -81,6 +105,9 @@ export function Story({ children }: { children: React.ReactNode }) {
 
   return (
     <div ref={root} className="vs-story">
+      {Array.from({ length: LAST + 1 }, (_, i) => (
+        <span key={i} className="vs-stop" style={{ "--i": i } as React.CSSProperties} aria-hidden="true" />
+      ))}
       <div ref={stage} className="vs-stage">
         <section id="top" className="vs-scene"><div className="vs-clip">{children}</div></section>
 
@@ -113,7 +140,7 @@ export function Story({ children }: { children: React.ReactNode }) {
               <p className="vs-sub">Ask for Yogesh, Akbar or Suraj. Customers thank them by name in Google reviews.</p>
             </div>
           </div>
-          <div className="vs-foam" aria-hidden="true" />
+          <div className="vs-comb" aria-hidden="true" />
         </section>
 
         <section className="vs-scene vs-smooth">

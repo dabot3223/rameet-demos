@@ -5,7 +5,6 @@ import { photo } from "../photos";
 import { OwnerNote } from "../OwnerNote";
 import { Status } from "../Status";
 
-
 const QUESTIONS = [
   ["How can I pay?", "Credit card, debit card or contactless mobile payment."],
   ["Can I bring my child?", "Yes. Google lists the salon as good for kids."],
@@ -30,85 +29,55 @@ export default function VinodSample() {
 
       <main>
         <section id="top" className="bg-[#1f3fa8] text-white">
-          <div className="mx-auto grid max-w-6xl md:grid-cols-[1.15fr_1fr]">
-            <div className="flex flex-col justify-center px-5 py-9 md:min-h-[34rem] md:py-14 md:pr-12">
+          <div className={`${wrap} grid gap-8 pt-8 md:grid-cols-[1fr_1.05fr] md:gap-14 md:pt-14`}>
+            <div className="md:pb-16">
               <p className="vs-sign text-4xl sm:text-5xl">Vinod &amp; Sons</p>
-              <h1 className="vs-h mt-5 text-5xl sm:text-7xl">Haircuts, hair spa and keratin in Vasco.</h1>
-              <p className="mt-5 text-xl">For ladies and gents.<br /><Status /></p>
-              <div className="mt-7 flex flex-wrap gap-3">
+              <h1 className="vs-h mt-4 text-[2.6rem] sm:text-6xl">Haircuts, hair spa and keratin for ladies and gents.</h1>
+              <p className="mt-4 text-xl">Vasco Arcade, one floor up. <span className="whitespace-nowrap"><Status /></span></p>
+              <div className="mt-6 flex flex-wrap gap-3">
                 <a href="#book" className={`inline-block bg-white px-6 py-3 text-xl font-semibold text-[#171c1a] hover:bg-[#a9cdf2] ${focus}`}>Ask for a time</a>
                 <a href="tel:+918007127171" className={`inline-block border-2 border-white px-6 py-3 text-xl font-semibold hover:bg-white hover:text-[#171c1a] ${focus}`}>Call</a>
               </div>
             </div>
-            <figure className="relative min-h-72">
-              <img {...photo("studio")} alt={photo("studio").alt} sizes="(min-width: 768px) 520px, 100vw" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[50%_35%]" />
-              <figcaption className="absolute right-3 bottom-2 text-base text-[#171c1a]">Sample photo</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section id="prices" className="scroll-mt-4 bg-white">
-          <div className={`${wrap} grid gap-12 py-20 sm:py-28 md:grid-cols-[1.25fr_1fr] md:gap-16`}>
-            <div>
-              <h2 className={h2}>Rate card</h2>
-              <p className="mt-4 max-w-md text-xl">Services customers name in reviews. The salon&apos;s full list and prices go here.</p>
-              <dl className="mt-10">
+            <div id="prices" className="-mb-16 scroll-mt-10 self-end bg-white px-5 pt-6 pb-7 text-[#171c1a] sm:px-9 sm:pt-8 md:-mb-24">
+              <h2 className="vs-h text-4xl sm:text-5xl">Rate card</h2>
+              <dl className="mt-4">
                 {SERVICES.map((s) => (
-                  <div key={s} className="flex items-baseline gap-3 py-3">
-                    <dt className="vs-h text-3xl sm:text-4xl">{s}</dt>
+                  <div key={s} className="flex items-baseline gap-3 py-2">
+                    <dt className="text-2xl font-semibold max-[359px]:text-xl sm:text-3xl">{s}</dt>
                     <dd className="flex flex-1 items-baseline gap-3">
                       <span className="flex-1 border-b-3 border-dotted border-[#171c1a]/35" aria-hidden="true" />
-                      <span className="text-xl whitespace-nowrap text-[#171c1a]/70">₹ your price</span>
+                      <span className="text-xl whitespace-nowrap max-[359px]:text-base">₹ your price</span>
                     </dd>
                   </div>
                 ))}
               </dl>
-            </div>
-            <div className="grid grid-cols-2 content-start gap-3">
-              <img {...photo("dry")} alt={photo("dry").alt} loading="lazy" sizes="(min-width: 768px) 460px, 92vw" className="col-span-2 aspect-[4/3] w-full object-cover" />
-              <img {...photo("trim")} alt={photo("trim").alt} loading="lazy" sizes="(min-width: 768px) 230px, 46vw" className="aspect-[3/4] w-full object-cover" />
-              <img {...photo("clipper")} alt={photo("clipper").alt} loading="lazy" sizes="(min-width: 768px) 400px, 80vw" className="aspect-[3/4] w-full object-cover" />
-              <p className="col-span-2 text-base">Sample photos. Your salon&apos;s photos go here.</p>
+              <p className="mt-4 text-base">Services customers name in reviews. The salon&apos;s full list goes here.</p>
             </div>
           </div>
         </section>
 
-        <section id="reviews" className="scroll-mt-4 bg-[#1f3fa8] text-white">
-          <div className={`${wrap} py-20 sm:py-28`}>
-            <h2 className="vs-h max-w-4xl text-5xl sm:text-8xl">“My all time fixed salon”</h2>
-            <p className="mt-5 text-xl">Nitish Chauhan, who says he would travel 4 to 5 kilometres to visit.</p>
-            <div className="mt-16 grid gap-10 md:grid-cols-[1fr_2fr]">
-              <p className="text-xl"><span className="vs-h tnum block text-8xl">4.6</span>out of 5, from 90 Google reviews</p>
-              <ul className="grid gap-7">
+        <section id="reviews" className="scroll-mt-4 bg-white">
+          <div className={`${wrap} grid items-end gap-x-14 gap-y-10 pt-28 pb-16 sm:pt-44 sm:pb-24 md:grid-cols-[1fr_1.05fr]`}>
+            <figure>
+              <img {...photo("studio")} alt={photo("studio").alt} loading="lazy" sizes="(min-width: 768px) 520px, 92vw" className="aspect-[4/5] w-full object-cover object-[50%_30%]" />
+              <figcaption className="mt-2 text-base">Sample photos. Your salon&apos;s photos go here.</figcaption>
+            </figure>
+            <div className="text-[#1f3fa8]">
+              <h2 className="vs-h text-5xl sm:text-7xl">“My all time fixed salon”</h2>
+              <p className="mt-4 text-xl text-[#171c1a]">Nitish Chauhan, who says he would travel 4 to 5 kilometres to visit.</p>
+              <ul className="mt-10 grid gap-6">
                 {REVIEWS.map(([q, by]) => (
-                  <li key={by}><p className="text-2xl leading-snug font-semibold text-balance sm:text-3xl">{q}</p><p className="mt-1">{by}</p></li>
+                  <li key={by}><p className="text-2xl leading-snug font-semibold text-balance">{q}</p><p className="mt-1 text-[#171c1a]">{by}</p></li>
                 ))}
-                <li className="mt-5"><p className="vs-h text-4xl sm:text-5xl">Ask for Yogesh, Akbar or Suraj.</p><p className="mt-2">Customers thank them by name in Google reviews.</p></li>
               </ul>
+              <p className="mt-10 text-xl text-[#171c1a]">Rated 4.6 out of 5 from 90 Google reviews. Customers thank Yogesh, Akbar and Suraj by name.</p>
             </div>
           </div>
-        </section>
-
-        <section id="find" className="scroll-mt-4 bg-[#171c1a] text-white">
-          <div className={`${wrap} grid gap-14 py-20 sm:py-28 md:grid-cols-2`}>
-            <div>
-              <h2 className={h2}>Beside the Fish Market, one floor up.</h2>
-              <address className="mt-6 text-2xl leading-relaxed not-italic">
-                First floor, Vasco Arcade<br />near Al-Shama Hotel, Vaddem<br />Vasco da Gama, Goa 403802
-              </address>
-              <a href={MAPS} target="_blank" rel="noreferrer" className={`mt-8 inline-block bg-white px-6 py-3 text-xl font-semibold text-[#171c1a] hover:bg-[#a9cdf2] ${focus}`}>Get directions</a>
-            </div>
-            <div>
-              <dl className="grid gap-5 text-2xl">
-                <div><dt className="text-white/70">Tuesday to Sunday</dt><dd className="vs-h text-4xl sm:text-5xl">9 AM to 10 PM</dd></div>
-                <div><dt className="text-white/70">Monday</dt><dd className="vs-h text-4xl sm:text-5xl">Closed</dd></div>
-              </dl>
-              <dl className="mt-12 grid gap-6">
-                {QUESTIONS.map(([q, a]) => (
-                  <div key={q}><dt className="text-xl font-bold">{q}</dt><dd className="mt-1 text-white/80">{a}</dd></div>
-                ))}
-              </dl>
-            </div>
+          <div className={`${wrap} grid grid-cols-[1.6fr_1fr] gap-3 pb-20 sm:grid-cols-[1.9fr_1fr_1fr] sm:pb-28`}>
+            <img {...photo("dry")} alt={photo("dry").alt} loading="lazy" sizes="(min-width: 640px) 560px, 60vw" className="h-60 w-full object-cover sm:h-96" />
+            <img {...photo("trim")} alt={photo("trim").alt} loading="lazy" sizes="(min-width: 640px) 300px, 40vw" className="h-60 w-full object-cover sm:h-96" />
+            <img {...photo("clipper")} alt={photo("clipper").alt} loading="lazy" sizes="(min-width: 640px) 300px, 60vw" className="hidden h-96 w-full object-cover sm:block" />
           </div>
         </section>
 
@@ -119,9 +88,32 @@ export default function VinodSample() {
             <Booking ladies="curlyClient" gents="blueShirt" />
           </div>
         </section>
+
+        <section id="find" className="scroll-mt-4 bg-[#d9e8f8]">
+          <div className={`${wrap} grid gap-14 py-20 sm:py-28 md:grid-cols-2`}>
+            <div>
+              <h2 className={h2}>Beside the Fish Market, one floor up.</h2>
+              <address className="mt-6 text-2xl leading-relaxed not-italic">
+                First floor, Vasco Arcade<br />near Al-Shama Hotel, Vaddem<br />Vasco da Gama, Goa 403802
+              </address>
+              <a href={MAPS} target="_blank" rel="noreferrer" className={`mt-8 inline-block bg-[#1f3fa8] px-6 py-3 text-xl font-semibold text-white hover:bg-[#171c1a] ${focus}`}>Get directions</a>
+            </div>
+            <div>
+              <dl className="grid gap-5 text-2xl">
+                <div><dt className="text-[#171c1a]/75">Tuesday to Sunday</dt><dd className="vs-h text-4xl sm:text-5xl">9 AM to 10 PM</dd></div>
+                <div><dt className="text-[#171c1a]/75">Monday</dt><dd className="vs-h text-4xl sm:text-5xl">Closed</dd></div>
+              </dl>
+              <dl className="mt-12 grid gap-6">
+                {QUESTIONS.map(([q, a]) => (
+                  <div key={q}><dt className="text-xl font-bold">{q}</dt><dd className="mt-1 text-[#171c1a]/85">{a}</dd></div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </section>
       </main>
 
-      <OwnerNote />
+      <OwnerNote className="bg-[#d9e8f8]" />
     </div>
   );
 }
