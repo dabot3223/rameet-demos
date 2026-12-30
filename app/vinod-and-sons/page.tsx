@@ -26,6 +26,13 @@ export default function ChooseDesign() {
           </li>
         ))}
       </ol>
+      <section className="mt-16 flex flex-wrap items-center justify-between gap-6 bg-[#087f68] px-6 py-8 text-white sm:px-10">
+        <div className="max-w-xl">
+          <h2 className="vs-h text-4xl sm:text-5xl">Bookings on WhatsApp</h2>
+          <p className="mt-3 text-xl">Try the assistant: book as a customer, then accept it as the salon.</p>
+        </div>
+        <Link href="/vinod-and-sons/whatsapp" className="bg-white px-6 py-3 text-xl font-semibold text-[#171c1a] hover:bg-[#b9c522] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white">Open the sample chat</Link>
+      </section>
       <p className="mt-14 max-w-2xl">All five use sample photos from Unsplash and facts from your public Google listing on 30 December 2026. Prices are left blank for you.</p>
     </main>
   );

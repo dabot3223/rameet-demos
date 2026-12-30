@@ -5,10 +5,10 @@ import { clock, indiaNow } from "@/lib/handstandHours";
 import { SERVICES } from "../data";
 import { photo } from "../photos";
 
-type Day = { key: string; week: string; date: string; closed: boolean; today: boolean };
-const HOURS = Array.from({ length: 13 }, (_, i) => (9 + i) * 60);
+export type Day = { key: string; week: string; date: string; closed: boolean; today: boolean };
+export const HOURS = Array.from({ length: 13 }, (_, i) => (9 + i) * 60);
 
-function nextDays(now: Date): Day[] {
+export function nextDays(now: Date): Day[] {
   const base = now.getTime() + 330 * 60_000;
   return Array.from({ length: 7 }, (_, i) => {
     const d = new Date(base + i * 86_400_000);
