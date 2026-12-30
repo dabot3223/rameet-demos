@@ -1,0 +1,33 @@
+.hs-display,
+.hs-word text,
+.hs-floors text {
+  font-family: var(--font-shoulders), "Arial Narrow", sans-serif;
+}
+.hs-display {
+  font-weight: 900;
+  line-height: 0.95;
+}
+.hs-ceiling {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: clamp(13rem, 31vw, 27rem);
+}
+.hs-up {
+  transform-origin: 50% 100%;
+}
+.hs-down {
+  transform: scaleY(-1);
+  opacity: 0.32;
+  mask-image: linear-gradient(to top, #000 0%, transparent 62%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hs-up {
+    animation: hs-stand 0.9s cubic-bezier(0.3, 1.25, 0.5, 1) both;
+  }
+}
+@keyframes hs-stand {
+  from {
+    transform: scaleY(-1);
+  }
+}
