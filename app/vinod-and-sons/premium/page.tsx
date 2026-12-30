@@ -21,7 +21,7 @@ export default function PremiumVersion() {
       </header>
       <main>
         <section className="relative flex min-h-[calc(100svh-1.5rem)] items-end">
-          <div className="absolute inset-0 grid grid-cols-2 brightness-[0.62]">
+          <div className="absolute inset-0 grid grid-cols-2 grid-rows-[minmax(0,1fr)] overflow-hidden brightness-[0.62]">
             <img {...photo("darkCurls")} alt={photo("darkCurls").alt} sizes="(min-width: 768px) 50vw, 90vw" fetchPriority="high" className="h-full w-full object-cover object-[50%_60%] brightness-150" />
             <img {...photo("comb")} alt={photo("comb").alt} sizes="(min-width: 768px) 60vw, 140vw" fetchPriority="high" className="h-full w-full object-cover object-[45%_40%]" />
           </div>
