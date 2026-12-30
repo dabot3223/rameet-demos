@@ -1,12 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
-import { Oleo_Script } from "next/font/google";
+import { Anek_Latin, Oleo_Script } from "next/font/google";
 import { Booking } from "./Booking";
 import { photo } from "./photos";
-import { Shelf } from "./Shelf";
+import { Scissors } from "./Scissors";
 import { Status } from "./Status";
 import "./salon.css";
 
+const anek = Anek_Latin({ variable: "--font-anek", subsets: ["latin"], axes: ["wdth"], display: "swap" });
 const sign = Oleo_Script({ variable: "--font-sign", subsets: ["latin"], weight: "700", display: "swap" });
 
 export const metadata: Metadata = {
@@ -18,16 +19,12 @@ export const metadata: Metadata = {
 const MAPS = "https://www.google.com/maps/search/?api=1&query=Vinod+and+Sons+Hair+%26+Beauty+Salon+Vasco+da+Gama";
 
 /** Only services that customers name in the public Google reviews. */
-const SERVICES = [
-  { name: "Haircut", pic: "cut", text: "The service customers mention most, for ladies and gents." },
-  { name: "Wash, blow-dry and hair spa", pic: "wash", text: "Lean back at the basin, then leave with your hair dried and set." },
-  { name: "Keratin and smoothening", pic: "straighten", text: "For smoother, softer hair. Ask which one suits yours." },
-] as const;
+const SERVICES = ["Haircut", "Hair wash", "Blow-dry", "Hair spa", "Keratin treatment", "Smoothening"];
 
 const REVIEWS = [
-  ["“Great haircut, relaxing hair wash, and perfect blow-dry.”", "Lara Rodrigues"],
-  ["“Nice hair cut with affordable rates.”", "Narayan Naik"],
-  ["“Expert haircutting and spa, with good hygiene.”", "Vilesh Mochemadkar"],
+  ["“Great haircut, relaxing hair wash, and perfect blow‑dry.”", "Lara Rodrigues"],
+  ["“Nice hair cut with affordable rates”", "Narayan Naik"],
+  ["“Very professional and best salon in vasco”", "Pooja Badi"],
 ];
 
 const QUESTIONS = [
@@ -37,153 +34,127 @@ const QUESTIONS = [
 ];
 
 const wrap = "mx-auto max-w-6xl px-5";
-const h2 = "font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl";
+const h2 = "vs-h text-5xl sm:text-7xl";
 const focus = "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-current";
+const button = `inline-block bg-[#171c1a] px-6 py-3 text-xl font-semibold text-white hover:bg-[#087f68] ${focus}`;
 
 export default function VinodSample() {
   return (
-    <div className={`${sign.variable} min-h-screen bg-[#f1f6f4] text-[#161b1a]`}>
-      <p className="bg-[#161b1a] px-5 py-2 text-center text-sm text-white">
+    <div className={`${sign.variable} ${anek.variable} vs min-h-screen bg-[#f7f9f7] text-[#171c1a]`}>
+      <p className="bg-[#171c1a] px-5 py-2 text-center text-base text-white">
         Sample design by Rameet Khorjuvekar. This is not Vinod &amp; Sons&apos; official website.
       </p>
 
-      <header className="bg-white">
-        <div className={`${wrap} flex items-center justify-between gap-4 py-3`}>
-          <a href="#top" className={`vs-sign text-2xl text-[#0a7f6b] ${focus}`}>Vinod &amp; Sons</a>
-          <nav aria-label="Main" className="hidden gap-7 md:flex">
-            {[["Services", "#services"], ["Reviews", "#reviews"], ["Hours", "#hours"], ["Find us", "#find"]].map(([t, h]) => (
-              <a key={h} href={h} className={`hover:text-[#0a7f6b] hover:underline ${focus}`}>{t}</a>
-            ))}
-          </nav>
-          <a href="tel:+918007127171" className={`tnum py-2 font-semibold hover:text-[#0a7f6b] ${focus}`}>Call 80071 27171</a>
-        </div>
+      <header className={`${wrap} flex items-center justify-between gap-4 py-4`}>
+        <nav aria-label="Main" className="flex gap-5 sm:gap-7">
+          {[["Prices", "#prices"], ["Reviews", "#reviews"], ["Find us", "#find"]].map(([t, h]) => (
+            <a key={h} href={h} className={`py-2 whitespace-nowrap hover:text-[#087f68] hover:underline ${h === "#find" ? "max-[359px]:hidden" : ""} ${focus}`}>{t}</a>
+          ))}
+        </nav>
+        <a href="tel:+918007127171" className={`tnum py-2 font-semibold whitespace-nowrap hover:text-[#087f68] ${focus}`}><span className="max-sm:sr-only">Call </span>80071 27171</a>
       </header>
 
       <main>
-        <section id="top" className="vs-tiles overflow-hidden">
-          <div className={`${wrap} grid items-end gap-x-12 pt-10 md:grid-cols-[1.1fr_1fr] md:pt-16`}>
-            <div className="md:pb-10">
-              <p className="vs-sign vs-raised text-[clamp(4rem,19vw,8.5rem)]">Vinod<br />&amp; Sons</p>
-              <h1 className="mt-6 max-w-md font-[family-name:var(--font-display)] text-3xl leading-tight font-bold sm:text-4xl">
-                Hair and beauty for ladies and gents in Vasco.
-              </h1>
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-                <a href="#book" className={`bg-[#161b1a] px-6 py-3 text-lg font-semibold text-white hover:bg-[#0a7f6b] ${focus}`}>Ask for a time</a>
-                <a href="#services" className={`py-3 text-lg underline underline-offset-4 hover:text-[#0a7f6b] ${focus}`}>See services</a>
-              </div>
-            </div>
-            <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 md:mt-0">
-              {([["Ladies", "ladies"], ["Gents", "gents"]] as const).map(([label, p]) => (
-                <figure key={p}>
-                  <div className="vs-mirror aspect-[3/4.6]">
-                    <img {...photo(p)} alt={photo(p).alt} sizes="(min-width: 768px) 270px, 45vw" className="h-full w-full object-cover" fetchPriority="high" />
-                  </div>
-                  <figcaption className="bg-[#b9bd22] py-2 text-center text-xl font-bold">{label}</figcaption>
-                </figure>
-              ))}
+        <section id="top" className="grid md:min-h-[42rem] md:grid-cols-2">
+          <div className="flex flex-col justify-center px-5 pt-3 pb-8 md:py-16 md:pr-12 md:pl-[max(1.25rem,calc((100vw-72rem)/2+1.25rem))]">
+            <p className="vs-sign text-[clamp(3.6rem,17vw,5rem)] text-[#087f68] lg:text-[6.5rem]">Vinod<br />&amp; Sons</p>
+            <h1 className="vs-h mt-6 max-w-md text-4xl sm:text-5xl">Hair and beauty for ladies and gents in Vasco.</h1>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a href="#book" className={button}>Ask for a time</a>
+              <span className="text-xl"><Status /></span>
             </div>
           </div>
-          <div className="mx-auto max-w-6xl px-5 pt-8 pb-14"><Shelf className="w-full max-w-2xl" /></div>
-        </section>
-
-        <section id="services" className="scroll-mt-4 bg-white">
-          <div className={`${wrap} py-20 sm:py-28`}>
-            <h2 className={h2}>What would you like done?</h2>
-            <p className="mt-4 max-w-xl text-lg">These are the services customers name in reviews. The salon&apos;s full list and prices go here.</p>
-            <div className="mt-14 grid gap-14 sm:gap-20">
-              {SERVICES.map((s, i) => (
-                <article key={s.name} className="grid items-center gap-6 md:grid-cols-2 md:gap-14">
-                  <img {...photo(s.pic)} alt={photo(s.pic).alt} loading="lazy" sizes="(min-width: 768px) 540px, 92vw" className={`aspect-[3/2] w-full object-cover ${i % 2 ? "md:order-2" : ""}`} />
-                  <div>
-                    <h3 className="font-[family-name:var(--font-display)] text-3xl font-bold sm:text-4xl">{s.name}</h3>
-                    <p className="mt-3 max-w-md text-lg">{s.text}</p>
-                    <p className="mt-5 inline-block border-2 border-dashed border-[#161b1a]/50 px-4 py-2 text-lg">₹ your price</p>
-                  </div>
-                </article>
-              ))}
-            </div>
+          <div className="flex items-center justify-center bg-[#b9c522] px-6 py-4 md:py-8">
+            <Scissors className="w-full max-w-[34rem]" />
           </div>
         </section>
 
-        <section id="reviews" className="scroll-mt-4 bg-[#0a7f6b] text-white">
-          <div className={`${wrap} py-20 sm:py-28`}>
-            <h2 className="vs-sign max-w-4xl text-5xl sm:text-8xl">One regular would travel 4 to 5 kilometres for this salon.</h2>
-            <p className="mt-6 text-lg">Nitish Chauhan calls it his “all time fixed salon”. Google review.</p>
-          </div>
-        </section>
-
-        <section className="bg-[#b9bd22]">
-          <div className={`${wrap} grid gap-12 py-20 sm:py-24 md:grid-cols-[0.8fr_1.2fr]`}>
+        <section id="prices" className="scroll-mt-4 bg-white">
+          <div className={`${wrap} grid gap-12 py-20 sm:py-28 md:grid-cols-[1.25fr_1fr] md:gap-16`}>
             <div>
-              <p className="tnum font-[family-name:var(--font-display)] text-8xl leading-none font-bold sm:text-9xl">4.6</p>
-              <p className="mt-3 text-xl">out of 5, from 90 Google reviews</p>
+              <h2 className={h2}>Rate card</h2>
+              <p className="mt-4 max-w-md text-xl">Services customers name in reviews. The salon&apos;s full list and prices go here.</p>
+              <dl className="mt-10">
+                {SERVICES.map((s) => (
+                  <div key={s} className="flex items-baseline gap-3 py-3">
+                    <dt className="vs-h text-3xl sm:text-4xl">{s}</dt>
+                    <dd className="flex flex-1 items-baseline gap-3">
+                      <span className="flex-1 border-b-3 border-dotted border-[#171c1a]/35" aria-hidden="true" />
+                      <span className="text-xl whitespace-nowrap text-[#171c1a]/70">₹ your price</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-            <ul className="grid gap-8">
-              {REVIEWS.map(([q, by]) => (
-                <li key={by}>
-                  <p className="text-2xl leading-snug font-semibold sm:text-3xl">{q}</p>
-                  <p className="mt-2 text-lg">{by}</p>
-                </li>
-              ))}
-            </ul>
+            <div className="grid grid-cols-2 content-start gap-3">
+              <img {...photo("wash")} alt={photo("wash").alt} loading="lazy" sizes="(min-width: 768px) 460px, 92vw" className="col-span-2 aspect-[4/3] w-full object-cover" />
+              <img {...photo("cut")} alt={photo("cut").alt} loading="lazy" sizes="(min-width: 768px) 230px, 46vw" className="aspect-[3/4] w-full object-cover" />
+              <img {...photo("straighten")} alt={photo("straighten").alt} loading="lazy" sizes="(min-width: 768px) 400px, 80vw" className="aspect-[3/4] w-full object-cover object-[48%_50%]" />
+            </div>
           </div>
         </section>
 
-        <section className="bg-white">
-          <div className={`${wrap} grid gap-10 py-20 sm:py-28 md:grid-cols-2 md:items-end`}>
-            <div>
-              <h2 className={h2}>Ask for them by name.</h2>
-              <p className="mt-5 max-w-md text-lg">Customers thank these three in Google reviews. Your team&apos;s photos can go here.</p>
-            </div>
-            <ul className="vs-sign text-6xl leading-tight text-[#0a7f6b] sm:text-8xl">
-              {["Yogesh", "Akbar", "Suraj"].map((n) => <li key={n}>{n}</li>)}
-            </ul>
-          </div>
-        </section>
-
-        <section id="hours" className="scroll-mt-4 bg-[#161b1a] text-white">
+        <section id="reviews" className="scroll-mt-4 bg-[#087f68] text-white">
           <div className={`${wrap} py-20 sm:py-28`}>
-            <h2 className={h2}><Status /></h2>
-            <dl className="mt-12 grid gap-8 text-xl sm:grid-cols-2">
-              <div><dt className="text-white/70">Tuesday to Sunday</dt><dd className="mt-1 text-3xl font-semibold sm:text-4xl">9 AM to 10 PM</dd></div>
-              <div><dt className="text-white/70">Monday</dt><dd className="mt-1 text-3xl font-semibold sm:text-4xl">Closed</dd></div>
-            </dl>
+            <h2 className="vs-h max-w-4xl text-5xl sm:text-8xl">One regular would travel 4 to 5 kilometres for this salon.</h2>
+            <p className="mt-5 text-xl">Nitish Chauhan calls it his “all time fixed salon”.</p>
+            <div className="mt-16 grid gap-10 md:grid-cols-[1fr_2fr]">
+              <p className="text-xl"><span className="vs-h tnum block text-8xl">4.6</span>out of 5, from 90 Google reviews</p>
+              <ul className="grid gap-7">
+                {REVIEWS.map(([q, by]) => (
+                  <li key={by}><p className="text-2xl leading-snug font-semibold text-balance sm:text-3xl">{q}</p><p className="mt-1">{by}</p></li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
-        <section id="find" className="vs-tiles scroll-mt-4">
-          <div className={`${wrap} grid gap-12 py-20 sm:py-28 md:grid-cols-2`}>
+        <section>
+          <div className={`${wrap} py-20 sm:py-28`}>
+            <h2 className="vs-h max-w-4xl text-5xl sm:text-8xl">Ask for <span className="text-[#087f68]">Yogesh</span>, <span className="text-[#087f68]">Akbar</span> or <span className="text-[#087f68]">Suraj</span>.</h2>
+            <p className="mt-5 max-w-lg text-xl">Customers thank them by name in Google reviews. Your team&apos;s photos can go here.</p>
+          </div>
+        </section>
+
+        <section id="find" className="scroll-mt-4 bg-[#171c1a] text-white">
+          <div className={`${wrap} grid gap-14 py-20 sm:py-28 md:grid-cols-2`}>
             <div>
               <h2 className={h2}>Beside the Fish Market, one floor up.</h2>
-              <address className="mt-6 text-xl leading-relaxed not-italic">
+              <address className="mt-6 text-2xl leading-relaxed not-italic">
                 First floor, Vasco Arcade<br />near Al-Shama Hotel, Vaddem<br />Vasco da Gama, Goa 403802
               </address>
-              <a href={MAPS} target="_blank" rel="noreferrer" className={`mt-8 inline-block bg-[#161b1a] px-6 py-3 text-lg font-semibold text-white hover:bg-[#0a7f6b] ${focus}`}>Get directions</a>
+              <a href={MAPS} target="_blank" rel="noreferrer" className={`mt-8 inline-block bg-white px-6 py-3 text-xl font-semibold text-[#171c1a] hover:bg-[#b9c522] ${focus}`}>Get directions</a>
             </div>
-            <dl className="grid content-start gap-7">
-              {QUESTIONS.map(([q, a]) => (
-                <div key={q}><dt className="text-xl font-bold">{q}</dt><dd className="mt-1 text-lg">{a}</dd></div>
-              ))}
-            </dl>
+            <div>
+              <dl className="grid gap-5 text-2xl">
+                <div><dt className="text-white/70">Tuesday to Sunday</dt><dd className="vs-h text-4xl sm:text-5xl">9 AM to 10 PM</dd></div>
+                <div><dt className="text-white/70">Monday</dt><dd className="vs-h text-4xl sm:text-5xl">Closed</dd></div>
+              </dl>
+              <dl className="mt-12 grid gap-6">
+                {QUESTIONS.map(([q, a]) => (
+                  <div key={q}><dt className="text-xl font-bold">{q}</dt><dd className="mt-1 text-white/80">{a}</dd></div>
+                ))}
+              </dl>
+            </div>
           </div>
         </section>
 
         <section id="book" className="scroll-mt-4 bg-white">
           <div className={`${wrap} py-20 sm:py-28`}>
             <h2 className={h2}>Ask for a time</h2>
-            <p className="mt-4 mb-10 max-w-xl text-lg">Choose what you want and your WhatsApp message is written for you.</p>
+            <p className="mt-4 mb-10 max-w-xl text-xl">Choose what you want and your WhatsApp message is written for you.</p>
             <Booking />
           </div>
         </section>
       </main>
 
-      <footer className="bg-[#b9bd22]">
+      <footer>
         <div className={`${wrap} grid gap-6 py-14 md:grid-cols-[1fr_1.6fr]`}>
-          <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold">For the salon&apos;s owner</h2>
-          <div className="max-w-xl space-y-3 text-lg">
-            <p>The rating, reviews, names, hours and address come from your public Google listing on 30 December 2026. The colours come from your sign.</p>
+          <h2 className="vs-h text-4xl">For the salon&apos;s owner</h2>
+          <div className="max-w-xl space-y-3">
+            <p>The rating, reviews, names, hours and address come from your public Google listing on 30 December 2026. The colours and the scissors idea come from your sign.</p>
             <p>The photos are samples from Unsplash. They do not show your salon, staff or customers.</p>
-            <p>To finish it: your logo, your photos, your full service list and your prices.</p>
+            <p>To finish it: your logo, photos of your salon and work, your full service list and your prices.</p>
             <p>Designed by Rameet Khorjuvekar, web developer in Vasco.</p>
           </div>
         </div>
