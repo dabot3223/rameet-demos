@@ -41,8 +41,8 @@ const button = `inline-block bg-[#171c1a] px-6 py-3 text-xl font-semibold text-w
 export default function VinodSample() {
   return (
     <div className={`${sign.variable} ${anek.variable} vs min-h-screen bg-[#f7f9f7] text-[#171c1a]`}>
-      <p className="bg-[#171c1a] px-5 py-2 text-center text-base text-white">
-        Sample design by Rameet Khorjuvekar. This is not Vinod &amp; Sons&apos; official website.
+      <p className="bg-[#171c1a] px-3 py-1 text-center text-sm text-white max-[409px]:text-[0.8rem]">
+        Sample by Rameet Khorjuvekar. Not the salon&apos;s official website.
       </p>
 
       <header className={`${wrap} flex items-center justify-between gap-4 py-4`}>
@@ -90,29 +90,24 @@ export default function VinodSample() {
               <img {...photo("wash")} alt={photo("wash").alt} loading="lazy" sizes="(min-width: 768px) 460px, 92vw" className="col-span-2 aspect-[4/3] w-full object-cover" />
               <img {...photo("cut")} alt={photo("cut").alt} loading="lazy" sizes="(min-width: 768px) 230px, 46vw" className="aspect-[3/4] w-full object-cover" />
               <img {...photo("straighten")} alt={photo("straighten").alt} loading="lazy" sizes="(min-width: 768px) 400px, 80vw" className="aspect-[3/4] w-full object-cover object-[48%_50%]" />
+              <p className="col-span-2 text-base">Sample photos. Your salon&apos;s photos go here.</p>
             </div>
           </div>
         </section>
 
         <section id="reviews" className="scroll-mt-4 bg-[#087f68] text-white">
           <div className={`${wrap} py-20 sm:py-28`}>
-            <h2 className="vs-h max-w-4xl text-5xl sm:text-8xl">One regular would travel 4 to 5 kilometres for this salon.</h2>
-            <p className="mt-5 text-xl">Nitish Chauhan calls it his “all time fixed salon”.</p>
+            <h2 className="vs-h max-w-4xl text-5xl sm:text-8xl">“My all time fixed salon”</h2>
+            <p className="mt-5 text-xl">Nitish Chauhan, who says he would travel 4 to 5 kilometres to visit.</p>
             <div className="mt-16 grid gap-10 md:grid-cols-[1fr_2fr]">
               <p className="text-xl"><span className="vs-h tnum block text-8xl">4.6</span>out of 5, from 90 Google reviews</p>
               <ul className="grid gap-7">
                 {REVIEWS.map(([q, by]) => (
                   <li key={by}><p className="text-2xl leading-snug font-semibold text-balance sm:text-3xl">{q}</p><p className="mt-1">{by}</p></li>
                 ))}
+                <li className="mt-5"><p className="vs-h text-4xl sm:text-5xl">Ask for Yogesh, Akbar or Suraj.</p><p className="mt-2">Customers thank them by name in Google reviews.</p></li>
               </ul>
             </div>
-          </div>
-        </section>
-
-        <section>
-          <div className={`${wrap} py-20 sm:py-28`}>
-            <h2 className="vs-h max-w-4xl text-5xl sm:text-8xl">Ask for <span className="text-[#087f68]">Yogesh</span>, <span className="text-[#087f68]">Akbar</span> or <span className="text-[#087f68]">Suraj</span>.</h2>
-            <p className="mt-5 max-w-lg text-xl">Customers thank them by name in Google reviews. Your team&apos;s photos can go here.</p>
           </div>
         </section>
 
