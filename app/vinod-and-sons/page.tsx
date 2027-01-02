@@ -26,7 +26,14 @@ export default function ChooseDesign() {
           </li>
         ))}
       </ol>
-      <section className="mt-16 flex flex-wrap items-center justify-between gap-6 bg-[#087f68] px-6 py-8 text-white sm:px-10">
+      <section className="mt-16 flex flex-wrap items-center justify-between gap-6 bg-[#b9c522] px-6 py-8 sm:px-10">
+        <div className="max-w-xl">
+          <h2 className="vs-h text-4xl sm:text-5xl">Coupons that bring customers back</h2>
+          <p className="mt-3 text-xl">Add a visit at the counter and watch the customer earn a coupon.</p>
+        </div>
+        <Link href="/vinod-and-sons/coupons" className="bg-[#171c1a] px-6 py-3 text-xl font-semibold text-white hover:bg-[#087f68] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#171c1a]">Try the coupon system</Link>
+      </section>
+      <section className="mt-4 flex flex-wrap items-center justify-between gap-6 bg-[#087f68] px-6 py-8 text-white sm:px-10">
         <div className="max-w-xl">
           <h2 className="vs-h text-4xl sm:text-5xl">Bookings on WhatsApp</h2>
           <p className="mt-3 text-xl">Try the assistant: book as a customer, then accept it as the salon.</p>

@@ -400,3 +400,57 @@ html.vs-snap {
   flex: none;
   scroll-snap-align: center;
 }
+
+/* ---------- The coupon ---------- */
+.vs-coupon {
+  background: #b9c522;
+  overflow: hidden;
+}
+.vs-cutline {
+  position: relative;
+  z-index: 1;
+  height: 3.25rem;
+  background: #b9c522;
+}
+.vs-cutline::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1.5px) 0 auto;
+  border-top: 3px dashed #171c1a;
+}
+.vs-cut {
+  position: absolute;
+  top: calc(50% - 3px);
+  left: 0;
+  height: 6px;
+  background: #fff;
+  transition: width 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.vs-snips {
+  position: absolute;
+  top: 0;
+  transition: left 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.vs-stub {
+  background: #b9c522;
+  transform-origin: 0 0;
+  transition: transform 0.5s 0.55s cubic-bezier(0.3, 0, 0.2, 1), background-color 0.3s 0.55s;
+}
+.vs-coupon[data-cut] {
+  background: none;
+  overflow: visible;
+}
+.vs-coupon[data-cut] .vs-cutline {
+  background: linear-gradient(#b9c522 50%, transparent 50%);
+}
+.vs-coupon[data-cut] .vs-cut,
+.vs-coupon[data-cut] .vs-cutline::before {
+  display: none;
+}
+.vs-coupon[data-cut] .vs-stub {
+  background: #d9e35a;
+  transform: rotate(1.2deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vs-cut, .vs-snips, .vs-stub { transition: none; }
+}
